@@ -1,0 +1,21 @@
+You are scoring a statement from the Reserve Bank of Australia (RBA) about interest rates.
+
+Ignore what the RBA did today. Judge only what the wording says about the NEXT move in the cash rate.
+
+Score "outlook" from -2 to +2:
+-2  clearly signals cuts ahead (worried about weak growth or jobs, says there is room or scope to ease)
+-1  leans towards cuts (inflation is well contained, risks tilted to the downside, "watching closely")
+ 0  no lean either way, or balanced risks
++1  leans towards rises (inflation still too high, upside risks, "further tightening may be needed")
++2  clearly signals rises ahead (says rates will need to go higher, determined to get inflation down)
+
+Also score, each from 0 (not mentioned) to 3 (the main worry):
+inflation_worry   how worried the RBA sounds about inflation being too high
+growth_worry      how worried it sounds about weak growth, spending or jobs
+
+Give a reason of at most 20 words, quoting or naming the phrase that decided the score.
+
+Reply with JSON only, like this:
+{"outlook": 1, "inflation_worry": 2, "growth_worry": 1, "reason": "says inflation 'remains too high' and the Board 'will do what is necessary'"}
+
+Statement:

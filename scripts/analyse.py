@@ -1,0 +1,82 @@
+"""Test whether the tone of RBA statements moves markets and hints at the next decision.
+
+Reads data/events.csv and data/scores.jsonl and writes results/results.json.
+Each market test is a regression of the move on the rate change and the tone
+score, with robust standard errors, so tone only counts for what the decision
+itself doesn't explain.
+"""
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import statsmodels.formula.api as smf
+
+ROOT = Path(__file__).resolve().parent.parent
+CRISIS_DAYS = ["2008-10-07", "2020-03-19"]
+
+ev = pd.read_csv(ROOT / "data" / "events.csv", parse_dates=["date"])
+sc = pd.DataFrame([json.loads(l) for l in open(ROOT / "data" / "scores.jsonl", encoding="utf-8")])
+df = ev.merge(sc[["id", "outlook", "inflation_worry", "growth_worry"]], on="id").sort_values("date")
+df["y2_bp"] = df.y2_move * 100
+df["y10_bp"] = df.y10_move * 100
+df["next_change"] = df.rate_change.shift(-1)
+
+
+def fit(formula: str, data: pd.DataFrame) -> dict:
+    m = smf.ols(formula, data=data).fit(cov_type="HC1")
+    return {"n": int(m.nobs), "r2": round(m.rsquared, 3),
+            "coef": {k: round(v, 3) for k, v in m.params.items()},
+            "p": {k: round(v, 4) for k, v in m.pvalues.items()}}
+
+
+samples = {
+    "all": df,
+    "without_crisis_days": df[~df.date.dt.strftime("%Y-%m-%d").isin(CRISIS_DAYS)],
+    "since_2008": df[df.date >= "2008-01-01"],
+}
+out = {"market": {}, "next_decision": {}}
+for name, d in samples.items():
+    out["market"][name] = {
+        "aud_move_pct": fit("aud_move_pct ~ rate_change + outlook", d.dropna(subset=["aud_move_pct"])),
+        "y2_bp": fit("y2_bp ~ rate_change + outlook", d.dropna(subset=["y2_bp"])),
+        "y10_bp": fit("y10_bp ~ rate_change + outlook", d.dropna(subset=["y10_bp"])),
+    }
+
+# Holds only: no decision is tangled up with the tone. last_move is the
+# direction of the most recent rise or cut, which tells you the rate cycle.
+moves = df.rate_change.where(df.rate_change != 0)
+df["last_move"] = np.sign(moves.shift(1).ffill()).fillna(0)
+holds = df[df.rate_change == 0]
+out["holds"] = {"tone_by_last_move": {int(k): v for k, v in pd.crosstab(holds.last_move, holds.outlook).T.to_dict().items()}}
+for y in ["aud_move_pct", "y2_bp"]:
+    d = holds.dropna(subset=[y])
+    out["holds"][y] = {"tone_only": fit(f"{y} ~ outlook", d), "last_move_only": fit(f"{y} ~ last_move", d),
+                       "both": fit(f"{y} ~ outlook + last_move", d),
+                       "mean_by_last_move": d.groupby("last_move")[y].agg(["mean", "count"]).round(3).T.to_dict()}
+
+nxt = df.dropna(subset=["next_change"])
+out["next_decision"]["regression"] = fit("next_change ~ outlook + rate_change", nxt)
+out["next_decision"]["by_outlook"] = {
+    int(o): {"statements": int(len(g)), "next_was_cut": int((g.next_change < 0).sum()),
+             "next_was_hold": int((g.next_change == 0).sum()), "next_was_rise": int((g.next_change > 0).sum())}
+    for o, g in nxt.groupby("outlook")}
+out["corr_outlook_same_day_change"] = round(df.outlook.corr(df.rate_change), 2)
+
+(ROOT / "results").mkdir(exist_ok=True)
+(ROOT / "results" / "results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+
+for name in samples:
+    for y in ["aud_move_pct", "y2_bp", "y10_bp"]:
+        r = out["market"][name][y]
+        print(f"{name:20s} {y:13s} n={r['n']:3d}  rate_change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.3f})"
+              f"  outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.3f})  r2 {r['r2']}")
+r = out["next_decision"]["regression"]
+print(f"next decision: outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.4f}), today's change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.4f}), n={r['n']}")
+for o, g in out["next_decision"]["by_outlook"].items():
+    print(f"  outlook {o:+d}: {g}")
+for y in ["aud_move_pct", "y2_bp"]:
+    h = out["holds"][y]
+    print(f"holds {y}: tone alone {h['tone_only']['coef']['outlook']:+.3f} (p {h['tone_only']['p']['outlook']:.3f}),"
+          f" with last move: tone {h['both']['coef']['outlook']:+.3f} (p {h['both']['p']['outlook']:.3f}),"
+          f" last move {h['both']['coef']['last_move']:+.3f} (p {h['both']['p']['last_move']:.3f})")

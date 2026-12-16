@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+out/
+
+# the statement texts, rebuilt by scripts/get_statements.py
+data/statements/
+data/score_run.log
+
+# internal working notes, kept local
+BRIEF.md
+NIGHT-LOG.md
