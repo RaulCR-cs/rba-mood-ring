@@ -69,6 +69,29 @@ class ScoresTest(unittest.TestCase):
         self.assertTrue((rises["outlook"] >= 0).all())
 
 
+class NextDecisionTest(unittest.TestCase):
+    """The next decision comes off the RBA's calendar, whether or not it had a statement."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from next_decision import next_change
+        ev = pd.read_csv(DATA / "events.csv", parse_dates=["date"])
+        cls.cash = pd.read_csv(DATA / "market" / "cash_rate_changes.csv", parse_dates=["date"])
+        cls.nxt = dict(zip(ev["date"].dt.strftime("%Y-%m-%d"), next_change(ev["date"], cls.cash)))
+
+    def test_a_hold_without_a_statement_still_counts(self):
+        # the cut on 15 Feb 1990 was followed by a hold on 7 March
+        self.assertEqual(self.nxt["1990-02-15"], 0.0)
+
+    def test_a_decision_dated_the_day_after_its_statement_is_not_the_next_one(self):
+        # announced 7 Oct 2008 (dated the 8th): down 1.00. the next was 4 Nov: down 0.75
+        self.assertEqual(self.nxt["2008-10-07"], -0.75)
+
+    def test_only_the_newest_statement_has_no_next_decision(self):
+        self.assertEqual([d for d, v in self.nxt.items() if pd.isna(v)], [max(self.nxt)])
+
+
 class ResultsTest(unittest.TestCase):
     """Rerun the analysis and check the figures the README quotes."""
 
@@ -78,9 +101,16 @@ class ResultsTest(unittest.TestCase):
                        check=True, capture_output=True)
         cls.r = json.loads((ROOT / "results" / "results.json").read_text(encoding="utf-8"))
 
-    def test_tone_adds_nothing_to_the_next_move(self):
-        p = self.r["next_decision"]["regression"]["p"]["outlook"]
-        self.assertAlmostEqual(p, 0.77, places=2)
+    def test_tone_and_the_next_decision(self):
+        n = self.r["next_decision"]
+        self.assertAlmostEqual(n["regression"]["p"]["outlook"], 0.004, places=3)
+        self.assertAlmostEqual(n["regression_since_2008"]["p"]["outlook"], 0.19, places=2)
+        self.assertEqual(n["by_outlook"]["2"]["next_was_rise"], 22)
+        self.assertEqual(n["by_outlook"]["2"]["statements"], 46)
+        self.assertEqual(n["by_outlook_since_2008"]["2"]["next_was_rise"], 19)
+        self.assertEqual(n["by_outlook_since_2008"]["2"]["statements"], 30)
+        self.assertEqual(n["by_outlook"]["-2"]["next_was_cut"], 5)
+        self.assertEqual(n["by_outlook"]["-2"]["next_was_hold"], 32)
 
     def test_hold_moves_by_last_move(self):
         aud = self.r["holds"]["aud_move_pct"]["mean_by_last_move"]

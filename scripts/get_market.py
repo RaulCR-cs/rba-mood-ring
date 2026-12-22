@@ -68,7 +68,7 @@ def aud() -> None:
     for name in FX_FILES:
         raw = pd.read_excel(io.BytesIO(get(f"{BASE}/statistics/tables/xls-hist/{name}.xls")), header=None)
         parts.append(rba_table(raw, {"aud_usd": "FXRUSD", "twi": "FXRTWI"}))
-    df = pd.concat(parts).dropna(subset=["aud_usd"]).drop_duplicates("date").sort_values("date")
+    df = pd.concat(parts).dropna(subset=["aud_usd", "twi"], how="all").drop_duplicates("date").sort_values("date")
     df.to_csv(OUT / "aud_daily.csv", index=False, date_format="%Y-%m-%d")
     print("AUD days:", len(df), df.date.min().date(), "to", df.date.max().date())
 

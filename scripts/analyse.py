@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
+from next_decision import next_change
+
 ROOT = Path(__file__).resolve().parent.parent
 CRISIS_DAYS = ["2008-10-07", "2020-03-19"]
 
@@ -20,7 +22,8 @@ sc = pd.DataFrame([json.loads(l) for l in open(ROOT / "data" / "scores.jsonl", e
 df = ev.merge(sc[["id", "outlook", "inflation_worry", "growth_worry"]], on="id").sort_values("date")
 df["y2_bp"] = df.y2_move * 100
 df["y10_bp"] = df.y10_move * 100
-df["next_change"] = df.rate_change.shift(-1)
+cash = pd.read_csv(ROOT / "data" / "market" / "cash_rate_changes.csv", parse_dates=["date"])
+df["next_change"] = next_change(df.date, cash)
 
 
 def fit(formula: str, data: pd.DataFrame) -> dict:
@@ -55,12 +58,15 @@ for y in ["aud_move_pct", "y2_bp"]:
                        "both": fit(f"{y} ~ outlook + last_move", d),
                        "mean_by_last_move": d.groupby("last_move")[y].agg(["mean", "count"]).round(3).T.to_dict()}
 
+# Before 2008 a statement mostly meant rates had just moved, and after 2008 every
+# decision has one, so the two periods are shown apart as well as together.
 nxt = df.dropna(subset=["next_change"])
-out["next_decision"]["regression"] = fit("next_change ~ outlook + rate_change", nxt)
-out["next_decision"]["by_outlook"] = {
-    int(o): {"statements": int(len(g)), "next_was_cut": int((g.next_change < 0).sum()),
-             "next_was_hold": int((g.next_change == 0).sum()), "next_was_rise": int((g.next_change > 0).sum())}
-    for o, g in nxt.groupby("outlook")}
+for suffix, d in [("", nxt), ("_before_2008", nxt[nxt.date < "2008-01-01"]), ("_since_2008", nxt[nxt.date >= "2008-01-01"])]:
+    out["next_decision"]["regression" + suffix] = fit("next_change ~ outlook + rate_change", d)
+    out["next_decision"]["by_outlook" + suffix] = {
+        int(o): {"statements": int(len(g)), "next_was_cut": int((g.next_change < 0).sum()),
+                 "next_was_hold": int((g.next_change == 0).sum()), "next_was_rise": int((g.next_change > 0).sum())}
+        for o, g in d.groupby("outlook")}
 out["corr_outlook_same_day_change"] = round(df.outlook.corr(df.rate_change), 2)
 
 (ROOT / "results").mkdir(exist_ok=True)
@@ -71,10 +77,11 @@ for name in samples:
         r = out["market"][name][y]
         print(f"{name:20s} {y:13s} n={r['n']:3d}  rate_change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.3f})"
               f"  outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.3f})  r2 {r['r2']}")
-r = out["next_decision"]["regression"]
-print(f"next decision: outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.4f}), today's change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.4f}), n={r['n']}")
-for o, g in out["next_decision"]["by_outlook"].items():
-    print(f"  outlook {o:+d}: {g}")
+for suffix in ["", "_before_2008", "_since_2008"]:
+    r = out["next_decision"]["regression" + suffix]
+    print(f"next decision{suffix.replace('_', ' ')}: outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.4f}), today's change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.4f}), n={r['n']}")
+    for o, g in out["next_decision"]["by_outlook" + suffix].items():
+        print(f"  outlook {o:+d}: {g}")
 for y in ["aud_move_pct", "y2_bp"]:
     h = out["holds"][y]
     print(f"holds {y}: tone alone {h['tone_only']['coef']['outlook']:+.3f} (p {h['tone_only']['p']['outlook']:.3f}),"

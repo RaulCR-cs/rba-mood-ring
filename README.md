@@ -12,7 +12,9 @@ Every time the Reserve Bank of Australia announces a rate decision, it puts out 
 
 ## What I found
 
-The tone tracks the rate cycle closely. When the RBA sounded like rises were coming, a rise usually followed: 32 of the 46 statements scored +2 came before a rise. Rate moves come in runs, though, and once you know which way the RBA moved that day, the tone adds nothing to predicting the next move (p = 0.77).
+The tone tracks the rate cycle closely, but it's only a rough guide to the next decision. Of the 46 statements scored +2 (rises ahead), 22 were followed by a rise at the next meeting and 24 by a hold. The cut side is weaker: of the 37 scored -2, 5 were followed by a cut and 32 by a hold.
+
+It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period (p = 0.004), but since 2008 I can't tell its effect from chance (p = 0.19).
 
 On hold days, markets move against the cycle. Across the 148 statements where the RBA left rates alone, a more hawkish tone went with a weaker dollar and lower 2 year yields. That link comes from the rate cycle, and the split below is by which way rates were last moving:
 
@@ -43,6 +45,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 - Market moves are daily. Intraday prices would isolate the statement better.
 - There's no data here on what markets expected before each meeting, so the surprise explanation is my reading of the pattern and hasn't been tested.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
+- The scores are one model's reading. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
 - Two days dominate the dollar data: 7 October 2008 and 19 March 2020, both down about 7.4%. Both were cuts, so they aren't in the hold day results, and the all-statement results keep the same sign without them (`results/results.json`).
 
 ## Run it yourself
@@ -74,6 +77,7 @@ scripts/get_market.py       download the cash rate, the Australian dollar and bo
 scripts/build_events.py     line each statement up with its decision and the market move
 scripts/score.py            score each statement with Qwen in LM Studio
 scripts/analyse.py          the regressions, written to results/results.json
+scripts/next_decision.py    finds the decision that came after each statement
 scripts/check_quotes.py     check Qwen's quotes against the statements, into results/quote_check.json
 scripts/charts.py           draw the two charts into assets/
 prompts/score.txt           the instructions Qwen gets with each statement
