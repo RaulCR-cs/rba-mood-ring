@@ -30,7 +30,12 @@ def quotes():
     after_rise = ph["y2_bp"]["n_by_last_move"]["1.0"]
     after_cut = ph["aud_move_pct"]["n_by_last_move"]["-1.0"]
     calm = priced["without_crisis_days"]
+    rise, cut = (r["release"]["holds"][k] for k in ("after_rise", "after_cut"))
     return rows + [
+        f"| Change on hold days, basis points | After a rise ({rise['n']}) | After a cut ({cut['n']}) |",
+        f"| Rate expected over the next 3 months | {rise['move3m_bp']:+.1f} | {cut['move3m_bp']:+.1f} |",
+        f"| Rate expected over the next 2 years | {rise['move2y_bp']:+.1f} | {cut['move2y_bp']:+.1f} |",
+        f"On {rise['move2y_fell']} of those {rise['n']} days the 2 year figure fell.",
         f"For {a['aud_move_pct']['surprise']['n']} statements between 2001 and 2022",
         f"| The dollar | {a['aud_move_pct']['surprise']['r2']:.3f} | {calm['aud_move_pct']['surprise']['r2']:.3f} |",
         f"| 2 year yields | {a['y2_bp']['surprise']['r2']:.3f} | {calm['y2_bp']['surprise']['r2']:.3f} |",

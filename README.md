@@ -33,7 +33,18 @@ The RBA also publishes a market rate that shows roughly what traders think the c
 
 Once you know the surprise, the tone adds nothing.
 
-It also killed my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't explain it, and I don't know yet what does.
+It also killed my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't explain it.
+
+## Around the release
+
+An [RBA research paper](https://www.rba.gov.au/publications/rdp/2023/2023-04.html) measured how market rates moved from 30 minutes before each announcement to 90 minutes after, from 2001 to 2019. That covers 144 of the statements. Here are the averages on hold days, in basis points (hundredths of a percentage point):
+
+| Change on hold days, basis points | After a rise (22) | After a cut (81) |
+|---|---|---|
+| Rate expected over the next 3 months | -3.1 | +1.7 |
+| Rate expected over the next 2 years | -4.8 | +1.3 |
+
+On 18 of those 22 days the 2 year figure fell. So traders had the day's decision about right, then lowered where they saw rates going as soon as the statement was out. That explains a fair part of why yields fell, and less of why the dollar did. These figures show that expectations moved, not which words moved them.
 
 ## Against counting words
 
@@ -67,8 +78,8 @@ These are small groups, and each Governor faced a different rate cycle, so I wou
 ## How it works
 
 1. `scripts/get_statements.py` downloads every rate decision statement from rba.gov.au.
-2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983, daily bond yields since 1995 and the market's cash rate expectations since 2001, all from the RBA.
-3. `scripts/build_events.py` lines each statement up with that day's decision, what was priced in and the market move from the trading day before.
+2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983, daily bond yields since 1995 and the market's cash rate expectations since 2001, all from the RBA. It also takes the release figures from the research paper's files.
+3. `scripts/build_events.py` lines each statement up with that day's decision, what was priced in, the market move from the trading day before and the release figures.
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
 5. `scripts/word_count.py` scores the same statements by counting words.
 6. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
@@ -83,7 +94,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 
 ## Limits
 
-- Market moves are daily. Intraday prices would isolate the statement better.
+- The dollar and bond yield moves are daily. The release figures are a closer look, but they're interest rates only and stop in 2019.
 - What traders expected only covers 2001 to 2022, because the RBA's table stops there. The rate looks a month ahead, so it can also include a bit of the meeting after.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
 - The scores are one model's reading. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
@@ -117,6 +128,7 @@ python -m unittest discover -s tests -t . -v
 scripts/get_statements.py   download every rate decision statement from rba.gov.au
 scripts/get_market.py       download the cash rate, the Australian dollar, bond yields and market expectations
 scripts/priced_in.py        what traders expected the day before each statement
+scripts/release_moves.py    reads how market rates moved around each release, from the research paper
 scripts/build_events.py     line each statement up with its decision and the market move
 scripts/score.py            score each statement with Qwen in LM Studio
 scripts/word_count.py       score each statement by counting words, into data/word_scores.csv
@@ -135,8 +147,7 @@ tests/                      checks on the data and results, run on every push
 
 ## Next steps
 
-- Find out why markets move on hold days after a rise, starting with what traders expected further ahead.
-- Use prices from just before and after the 2:30 pm release instead of daily closes.
+- Get the Australian dollar's price just before and after the 2:30 pm release, not just interest rates.
 - Score each statement a second time, or with a second model, to see how stable the scores are.
 
-Data: Reserve Bank of Australia. Code: MIT licence.
+Data: Reserve Bank of Australia. The release figures come from [Hambur and Haque, RDP 2023-04](https://www.rba.gov.au/publications/rdp/2023/2023-04.html), under CC BY 4.0. The views in that paper are the authors' and not the RBA's. Code: MIT licence.

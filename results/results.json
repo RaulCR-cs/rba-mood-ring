@@ -832,5 +832,22 @@
       "leaned_down": 3,
       "then_cut": 1
     }
+  },
+  "release": {
+    "statements": 144,
+    "holds": {
+      "after_rise": {
+        "n": 22,
+        "move3m_bp": -3.09,
+        "move2y_bp": -4.82,
+        "move2y_fell": 18
+      },
+      "after_cut": {
+        "n": 81,
+        "move3m_bp": 1.73,
+        "move2y_bp": 1.33,
+        "move2y_fell": 19
+      }
+    }
   }
 }

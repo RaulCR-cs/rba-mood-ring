@@ -1,11 +1,12 @@
 """Download the market data the mood scores get tested against.
 
-Writes four files to data/market/:
+Writes five files to data/market/:
   cash_rate_changes.csv  every cash rate decision since 1990 (date, change, rate)
   aud_daily.csv          AUD/USD and the trade-weighted index, daily since 1983
   bonds_daily.csv        2 and 10 year government bond yields, daily since 1995
   ois_daily.csv          cash rate target and 1 month OIS, daily since July 2001
-All of it comes from the RBA's own statistics pages.
+  release_moves.csv      how expected rates moved around each release, 2001 to 2019
+All of it comes from rba.gov.au.
 """
 import html
 import io
@@ -16,6 +17,8 @@ import warnings
 from pathlib import Path
 
 import pandas as pd
+
+from release_moves import URL as RELEASE_URL, release_moves
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,9 +99,16 @@ def ois() -> None:
     print("OIS days:", len(df), df.date.min().date(), "to", df.date.max().date())
 
 
+def release() -> None:
+    df = release_moves(get(BASE + RELEASE_URL))
+    df.to_csv(OUT / "release_moves.csv", index=False, date_format="%Y-%m-%d")
+    print("releases:", len(df), df.date.min().date(), "to", df.date.max().date())
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     cash_rate()
     aud()
     bonds()
     ois()
+    release()

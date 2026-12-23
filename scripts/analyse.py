@@ -107,6 +107,13 @@ for name, d in nxt.groupby(nxt.date.map(governor), sort=False):
                               "leaned_up": len(up), "then_rose": int((up.next_change > 0).sum()),
                               "leaned_down": len(down), "then_cut": int((down.next_change < 0).sum())}
 
+# Hold days again, with how far expected rates moved around the release itself.
+released = df[df.rate_change == 0].dropna(subset=["move3m_bp", "move2y_bp"])
+out["release"] = {"statements": int(df.move2y_bp.notna().sum()), "holds": {
+    name: {"n": len(g), "move3m_bp": round(float(g.move3m_bp.mean()), 2), "move2y_bp": round(float(g.move2y_bp.mean()), 2),
+           "move2y_fell": int((g.move2y_bp < 0).sum())}
+    for name, g in [("after_rise", released[released.last_move == 1]), ("after_cut", released[released.last_move == -1])]}}
+
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
