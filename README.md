@@ -31,7 +31,7 @@ The RBA also publishes a market rate that shows roughly what traders think the c
 | The dollar | 0.228 | 0.143 |
 | 2 year yields | 0.416 | 0.298 |
 
-Once you know the surprise, the tone adds nothing.
+Once you know the surprise, the tone showed little extra in these tests. The one month market rate is only a rough read on what traders expected, so that isn't proof the tone carries nothing.
 
 It also killed my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't explain it.
 
@@ -69,9 +69,9 @@ A score from a model can depend on how you ask. So I reworded the instructions a
 
 The second run was more careful with the ends of the scale: 20 statements at +2 where the first had 46, and 13 at -2 where it had 37.
 
-The market results hold up. Once you know the surprise, the tone still adds nothing, and on hold days it still stops mattering once you know which way rates last moved.
+The market results hold up. Once you know the surprise, the tone still shows little extra, and on hold days it still stops mattering once you know which way rates last moved.
 
-The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. So how well the tone points to the next move depends partly on the wording of the instructions.
+The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. Nine of those 11 came from 2022 and 2023, one run of rate rises, so it's a small sample. So how well the tone points to the next move depends partly on the wording of the instructions.
 
 ## By Governor
 

@@ -80,7 +80,7 @@ class Readme(unittest.TestCase):
             self.assertGreater(holds[k]["both"]["p"]["outlook"], 0.05)
         self.assertTrue(0.2 < w["corr_with_model"] < 0.6)
         p = r["priced_in"]
-        for k in ("aud_move_pct", "y2_bp"):  # "the tone adds nothing"
+        for k in ("aud_move_pct", "y2_bp"):  # "the tone showed little extra"
             self.assertGreater(p["all"][k]["surprise_and_tone"]["p"]["outlook"], 0.3)
 
     def test_quoted_numbers_match_the_saved_results(self):
