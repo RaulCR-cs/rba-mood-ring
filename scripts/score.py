@@ -6,11 +6,13 @@ scored are skipped, so it can be stopped and restarted at any time.
 
     python scripts/score.py            score everything not yet scored
     python scripts/score.py 5          score at most 5 (for a quick test)
+
+--prompt and --out score them again with other instructions, into another file.
 """
+import argparse
 import csv
 import json
 import subprocess
-import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -55,10 +57,18 @@ def score(prompt: str, text: str) -> dict:
     return json.loads(reply["choices"][0]["message"]["content"])
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser()
+    p.add_argument("limit", type=int, nargs="?")
+    p.add_argument("--prompt", type=Path, default=ROOT / "prompts" / "score.txt")
+    p.add_argument("--out", type=Path, default=ROOT / "data" / "scores.jsonl")
+    return p.parse_args(argv)
+
+
 def main() -> None:
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    prompt = (ROOT / "prompts" / "score.txt").read_text(encoding="utf-8")
-    out = ROOT / "data" / "scores.jsonl"
+    args = parse_args()
+    limit, out = args.limit, args.out
+    prompt = args.prompt.read_text(encoding="utf-8")
     done = set()
     if out.exists():
         done = {json.loads(l)["id"] for l in out.read_text(encoding="utf-8").splitlines() if l.strip()}

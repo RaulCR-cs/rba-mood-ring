@@ -1,6 +1,7 @@
 """Test whether the tone of RBA statements moves markets and hints at the next decision.
 
-Reads data/events.csv, data/scores.jsonl and data/word_scores.csv and writes results/results.json.
+Reads data/events.csv, data/scores.jsonl, data/scores_again.jsonl and data/word_scores.csv and writes
+results/results.json.
 Each market test is a regression of the move on the rate change and the tone
 score, with robust standard errors, so tone only counts for what the decision
 itself doesn't explain.
@@ -12,6 +13,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
+from agreement import agreement
 from governors import governor
 from next_decision import next_change
 
@@ -116,6 +118,28 @@ out["release"] = {"explains": explains, "statements": int(df.move2y_bp.notna().s
            "move2y_fell": int((g.move2y_bp < 0).sum())}
     for name, g in [("after_rise", released[released.last_move == 1]), ("after_cut", released[released.last_move == -1])]}}
 
+# The same statements scored again with reworded instructions, and the tests that lean on the score.
+again = pd.DataFrame([json.loads(l) for l in open(ROOT / "data" / "scores_again.jsonl", encoding="utf-8")])
+second = {"agreement": {c: agreement(sc, again, c) for c in ["outlook", "growth_worry", "inflation_worry"]},
+          "strong": {}, "next_decision": {}, "tone_p_given_surprise": {}, "tone_p_on_holds_given_last_move": {}}
+df2 = df.drop(columns="outlook").merge(again[["id", "outlook"]], on="id")
+for run, d in [("first", df), ("second", df2)]:
+    second["strong"][run] = {"rise": int((d.outlook == 2).sum()), "cut": int((d.outlook == -2).sum())}
+    n = d.dropna(subset=["next_change"])
+    late = n[n.date >= "2008-01-01"]
+    res = {}
+    for name, part in [("all", n), ("since_2008", late)]:
+        r = fit("next_change ~ outlook + rate_change", part)
+        res[name] = {"r2": r["r2"], "p": r["p"]["outlook"]}
+    top = late[late.outlook == 2]
+    res["strong_rise_since_2008"] = {"statements": len(top), "then_rose": int((top.next_change > 0).sum())}
+    second["next_decision"][run] = res
+for y in ["aud_move_pct", "y2_bp"]:
+    second["tone_p_given_surprise"][y] = fit(f"{y} ~ surprise + outlook", df2.dropna(subset=["surprise", y]))["p"]["outlook"]
+    held2 = df2[df2.rate_change == 0].dropna(subset=[y])
+    second["tone_p_on_holds_given_last_move"][y] = fit(f"{y} ~ outlook + last_move", held2)["p"]["outlook"]
+out["second_run"] = second
+
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
@@ -136,6 +160,8 @@ for name in ["all", "since_2008"]:
         print(f"  {name:10s} {k:7s} n={r['n']} r2 {r['r2']}  " + "  ".join(f"{c} p {p}" for c, p in r["p"].items() if c != "Intercept"))
 for name, g in out["governors"].items():
     print(f"{name:11s} {g}")
+print(f"second run agreement: {second['agreement']['outlook']}")
+print(f"second run next decision: {second['next_decision']['second']}")
 for y in ["aud_move_pct", "y2_bp"]:
     h = out["holds"][y]
     print(f"holds {y}: tone alone {h['tone_only']['coef']['outlook']:+.3f} (p {h['tone_only']['p']['outlook']:.3f}),"

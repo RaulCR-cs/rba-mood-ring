@@ -14,7 +14,7 @@ Every time the Reserve Bank of Australia announces a rate decision, it puts out 
 
 The tone tracks the rate cycle closely, but it's only a rough guide to the next decision. Of the 46 statements scored +2 (rises ahead), 22 were followed by a rise at the next meeting and 24 by a hold. The cut side is weaker: of the 37 scored -2, 5 were followed by a cut and 32 by a hold.
 
-It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period, but since 2008 it could just be luck.
+It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period, but since 2008 it could just be luck. A second scoring, below, doesn't agree on that last part.
 
 On hold days, markets move against the cycle. Across the 148 statements where the RBA left rates alone, a tone pointing to higher rates went with a weaker dollar and lower 2 year yields. That link comes from the rate cycle, and the split below is by which way rates were last moving:
 
@@ -61,7 +61,17 @@ The counting did about as well as the model at pointing to the next decision. Th
 | Plus the word count | 0.199 | 0.431 |
 | Plus both | 0.227 | 0.440 |
 
-Most of it comes from today's decision, and each score adds a little. Over the whole period they're level. Since 2008 the word count holds up and the model's score could just be luck. With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
+Most of it comes from today's decision, and each score adds a little. Over the whole period they're level. Since 2008 the word count holds up and the model's first scores could just be luck. With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
+
+## Scoring it twice
+
+A score from a model can depend on how you ask. So I reworded the instructions and scored all 247 statements again with the same model. 148 got the same score, and the other 99 were one point apart. None went from rises to cuts or back.
+
+The second run was more careful with the ends of the scale: 20 statements at +2 where the first had 46, and 13 at -2 where it had 37.
+
+The market results hold up. Once you know the surprise, the tone still adds nothing, and on hold days it still stops mattering once you know which way rates last moved.
+
+The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. So how well the tone points to the next move depends partly on the wording of the instructions.
 
 ## By Governor
 
@@ -83,9 +93,10 @@ These are small groups, and each Governor faced a different rate cycle, so I wou
 2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983, daily bond yields since 1995 and the market's cash rate expectations since 2001, all from the RBA. It also takes the release figures from the research paper's files.
 3. `scripts/build_events.py` lines each statement up with that day's decision, what was priced in, the market move from the trading day before and the release figures.
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
-5. `scripts/word_count.py` scores the same statements by counting words.
-6. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
-7. `scripts/charts.py` draws the three charts.
+5. `scripts/score.py --prompt prompts/score_again.txt --out data/scores_again.jsonl` scores them again with the reworded instructions.
+6. `scripts/word_count.py` scores the same statements by counting words.
+7. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
+8. `scripts/charts.py` draws the three charts.
 
 The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It took about 11 seconds a statement and cost nothing to run.
 
@@ -99,7 +110,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 - The dollar and bond yield moves are daily. The release figures are a closer look, but they're interest rates only and stop in 2019.
 - What traders expected only covers 2001 to 2022, because the RBA's table stops there. The rate looks a month ahead, so it can also include a bit of the meeting after.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
-- The scores are one model's reading. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
+- The scores are one model's reading, and rewording the instructions moves some of them. The tables and charts above use the first run. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
 - Two days dominate the dollar data: 7 October 2008 and 19 March 2020, both down about 7.4%. Both were cuts, so they aren't in the hold day results, and the all-statement results keep the same sign without them (`results/results.json`).
 
 ## Run it yourself
@@ -110,13 +121,14 @@ python scripts/get_statements.py
 python scripts/get_market.py
 python scripts/build_events.py
 python scripts/score.py
+python scripts/score.py --prompt prompts/score_again.txt --out data/scores_again.jsonl
 python scripts/word_count.py
 python scripts/analyse.py
 python scripts/check_quotes.py
 python scripts/charts.py
 ```
 
-The statement texts aren't in the repo, so the first script downloads them. It waits a second between pages, so it takes a few minutes. Scoring needs LM Studio with the model downloaded. The scores are already in `data/scores.jsonl`, so you can skip straight to `analyse.py`.
+The statement texts aren't in the repo, so the first script downloads them. It waits a second between pages, so it takes a few minutes. Scoring needs LM Studio with the model downloaded. Both sets of scores are already in `data/`, so you can skip straight to `analyse.py`.
 
 The tests check the saved data and rerun the analysis against the numbers above:
 
@@ -133,6 +145,7 @@ scripts/priced_in.py        what traders expected the day before each statement
 scripts/release_moves.py    reads how market rates moved around each release, from the research paper
 scripts/build_events.py     line each statement up with its decision and the market move
 scripts/score.py            score each statement with Qwen in LM Studio
+scripts/agreement.py        how closely the two scoring runs agree
 scripts/word_count.py       score each statement by counting words, into data/word_scores.csv
 scripts/governors.py        who was Governor on each date
 scripts/analyse.py          the regressions, written to results/results.json
@@ -140,6 +153,7 @@ scripts/next_decision.py    finds the decision that came after each statement
 scripts/check_quotes.py     check Qwen's quotes against the statements, into results/quote_check.json
 scripts/charts.py           draw the three charts into assets/
 prompts/score.txt           the instructions Qwen gets with each statement
+prompts/score_again.txt     the reworded instructions for the second run
 data/                       the market data, the matched events and the scores
 results/results.json        the regression results
 results/quote_check.json    the quote check, with every miss listed
@@ -150,6 +164,6 @@ tests/                      checks on the data and results, run on every push
 ## Next steps
 
 - Get the Australian dollar's price just before and after the 2:30 pm release, not just interest rates.
-- Score each statement a second time, or with a second model, to see how stable the scores are.
+- Score the statements with a different model, not just different wording.
 
 Data: Reserve Bank of Australia. The release figures come from [Hambur and Haque, RDP 2023-04](https://www.rba.gov.au/publications/rdp/2023/2023-04.html), under CC BY 4.0. The views in that paper are the authors' and not the RBA's. Code: MIT licence.

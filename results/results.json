@@ -853,5 +853,84 @@
         "move2y_fell": 19
       }
     }
+  },
+  "second_run": {
+    "agreement": {
+      "outlook": {
+        "n": 247,
+        "same": 148,
+        "within_one": 247,
+        "flipped": 0,
+        "correlation": 0.87,
+        "mean_first": -0.14,
+        "mean_second": -0.2
+      },
+      "growth_worry": {
+        "n": 247,
+        "same": 172,
+        "within_one": 244,
+        "flipped": 0,
+        "correlation": 0.81,
+        "mean_first": 1.55,
+        "mean_second": 1.55
+      },
+      "inflation_worry": {
+        "n": 247,
+        "same": 181,
+        "within_one": 244,
+        "flipped": 0,
+        "correlation": 0.89,
+        "mean_first": 1.2,
+        "mean_second": 1.25
+      }
+    },
+    "strong": {
+      "first": {
+        "rise": 46,
+        "cut": 37
+      },
+      "second": {
+        "rise": 20,
+        "cut": 13
+      }
+    },
+    "next_decision": {
+      "first": {
+        "all": {
+          "r2": 0.202,
+          "p": 0.0044
+        },
+        "since_2008": {
+          "r2": 0.423,
+          "p": 0.1896
+        },
+        "strong_rise_since_2008": {
+          "statements": 30,
+          "then_rose": 19
+        }
+      },
+      "second": {
+        "all": {
+          "r2": 0.232,
+          "p": 0.0
+        },
+        "since_2008": {
+          "r2": 0.442,
+          "p": 0.0048
+        },
+        "strong_rise_since_2008": {
+          "statements": 11,
+          "then_rose": 10
+        }
+      }
+    },
+    "tone_p_given_surprise": {
+      "aud_move_pct": 0.2961,
+      "y2_bp": 0.9956
+    },
+    "tone_p_on_holds_given_last_move": {
+      "aud_move_pct": 0.5289,
+      "y2_bp": 0.8207
+    }
   }
 }

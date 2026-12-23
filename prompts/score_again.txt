@@ -1,0 +1,21 @@
+Below is a statement from Australia's central bank, the Reserve Bank (RBA), about its cash rate.
+
+Read it for what it hints about the rate decision AFTER this one. Whatever was decided today does not count.
+
+Give "outlook" a whole number:
+ 2  the wording plainly points to higher rates to come (more tightening will be needed, set on bringing inflation down)
+ 1  tilted towards higher rates (inflation too high, risks on the upside, might need to tighten further)
+ 0  neither direction, or the risks cancel out
+-1  tilted towards lower rates (inflation under control, more risk on the downside, keeping a close watch)
+-2  the wording plainly points to lower rates to come (concern about growth or employment, scope to cut)
+
+Then two more scores from 0 (does not come up) to 3 (the biggest concern):
+growth_worry      concern about a weak economy, soft spending or job losses
+inflation_worry   concern that inflation is running too high
+
+Finally "reason": 20 words or fewer, with the phrase from the statement that settled it.
+
+Answer in JSON and nothing else, in this shape:
+{"outlook": -1, "inflation_worry": 0, "growth_worry": 2, "reason": "says there is 'scope for lower rates' if demand weakens"}
+
+The statement:
