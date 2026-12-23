@@ -1,6 +1,6 @@
 """Test whether the tone of RBA statements moves markets and hints at the next decision.
 
-Reads data/events.csv and data/scores.jsonl and writes results/results.json.
+Reads data/events.csv, data/scores.jsonl and data/word_scores.csv and writes results/results.json.
 Each market test is a regression of the move on the rate change and the tone
 score, with robust standard errors, so tone only counts for what the decision
 itself doesn't explain.
@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
+from governors import governor
 from next_decision import next_change
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,8 @@ CRISIS_DAYS = ["2008-10-07", "2020-03-19"]
 ev = pd.read_csv(ROOT / "data" / "events.csv", parse_dates=["date"])
 sc = pd.DataFrame([json.loads(l) for l in open(ROOT / "data" / "scores.jsonl", encoding="utf-8")])
 df = ev.merge(sc[["id", "outlook", "inflation_worry", "growth_worry"]], on="id").sort_values("date")
+words = pd.read_csv(ROOT / "data" / "word_scores.csv")
+df = df.merge(words[["id", "score"]].rename(columns={"score": "words"}), on="id")
 df["y2_bp"] = df.y2_move * 100
 df["y10_bp"] = df.y10_move * 100
 cash = pd.read_csv(ROOT / "data" / "market" / "cash_rate_changes.csv", parse_dates=["date"])
@@ -69,6 +72,22 @@ for suffix, d in [("", nxt), ("_before_2008", nxt[nxt.date < "2008-01-01"]), ("_
         for o, g in d.groupby("outlook")}
 out["corr_outlook_same_day_change"] = round(df.outlook.corr(df.rate_change), 2)
 
+# The model against counting words, each asked for the next decision.
+out["word_count"] = {"corr_with_model": round(df.outlook.corr(df.words), 2)}
+for name, d in [("all", nxt), ("since_2008", nxt[nxt.date >= "2008-01-01"])]:
+    out["word_count"][name] = {"model": fit("next_change ~ outlook + rate_change", d),
+                               "words": fit("next_change ~ words + rate_change", d),
+                               "both": fit("next_change ~ outlook + words + rate_change", d),
+                               "neither": fit("next_change ~ rate_change", d)}
+
+# Did a lean get followed by a move the same way, under each Governor?
+out["governors"] = {}
+for name, d in nxt.groupby(nxt.date.map(governor), sort=False):
+    up, down = d[d.outlook > 0], d[d.outlook < 0]
+    out["governors"][name] = {"statements": len(d), "mean_outlook": round(float(d.outlook.mean()), 2),
+                              "leaned_up": len(up), "then_rose": int((up.next_change > 0).sum()),
+                              "leaned_down": len(down), "then_cut": int((down.next_change < 0).sum())}
+
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
@@ -82,6 +101,13 @@ for suffix in ["", "_before_2008", "_since_2008"]:
     print(f"next decision{suffix.replace('_', ' ')}: outlook {r['coef']['outlook']:+.3f} (p {r['p']['outlook']:.4f}), today's change {r['coef']['rate_change']:+.3f} (p {r['p']['rate_change']:.4f}), n={r['n']}")
     for o, g in out["next_decision"]["by_outlook" + suffix].items():
         print(f"  outlook {o:+d}: {g}")
+w = out["word_count"]
+print(f"word count against model: correlation {w['corr_with_model']}")
+for name in ["all", "since_2008"]:
+    for k, r in w[name].items():
+        print(f"  {name:10s} {k:7s} n={r['n']} r2 {r['r2']}  " + "  ".join(f"{c} p {p}" for c, p in r["p"].items() if c != "Intercept"))
+for name, g in out["governors"].items():
+    print(f"{name:11s} {g}")
 for y in ["aud_move_pct", "y2_bp"]:
     h = out["holds"][y]
     print(f"holds {y}: tone alone {h['tone_only']['coef']['outlook']:+.3f} (p {h['tone_only']['p']['outlook']:.3f}),"

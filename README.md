@@ -24,14 +24,44 @@ After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4
 
 My read: in a run of rises, traders half expect another one, so a hold lands as a small dovish surprise. I can't confirm that without data on what markets expected before each meeting.
 
+## Against counting words
+
+The model is big, so I checked it against something much simpler. For each clause about the economy (inflation, growth, jobs, demand and so on), the word count notes whether it sits next to a word for up or a word for down. Sentences about the decision itself are left out. The two scores only loosely agree (correlation 0.41).
+
+The counting did about as well as the model at pointing to the next decision. This is the share of the ups and downs in the next move that each explains (1 would be all of it):
+
+| Explaining the next decision with | 1990 to 2026 | Since 2008 |
+|---|---|---|
+| Today's decision alone | 0.169 | 0.415 |
+| Plus the model's score | 0.202 | 0.423 |
+| Plus the word count | 0.199 | 0.431 |
+| Plus both | 0.227 | 0.440 |
+
+Most of it comes from today's decision, and each score adds a little. Over the whole period they're level, but since 2008 the word count's link is clear (p = 0.005) and the model's isn't (p = 0.19). With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
+
+## By Governor
+
+How often a statement that leaned one way was followed by a move that way at the next meeting, using the model's scores:
+
+| Governor | Statements | Leaned to a rise, then rose | Leaned to a cut, then cut |
+|---|---|---|---|
+| Fraser | 19 | 0 of 3 | 2 of 16 |
+| Macfarlane | 23 | 3 of 12 | 4 of 11 |
+| Stevens | 100 | 7 of 14 | 14 of 45 |
+| Lowe | 78 | 11 of 16 | 6 of 33 |
+| Bullock | 26 | 6 of 19 | 1 of 3 |
+
+These are small groups, and each Governor faced a different rate cycle, so I wouldn't rank them on this.
+
 ## How it works
 
 1. `scripts/get_statements.py` downloads every rate decision statement from rba.gov.au.
 2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983 and daily bond yields since 1995, all from the RBA.
 3. `scripts/build_events.py` lines each statement up with that day's decision and the market move from the trading day before.
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
-5. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
-6. `scripts/charts.py` draws the two charts.
+5. `scripts/word_count.py` scores the same statements by counting words.
+6. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
+7. `scripts/charts.py` draws the two charts.
 
 The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It took about 11 seconds a statement and cost nothing to run.
 
@@ -56,6 +86,7 @@ python scripts/get_statements.py
 python scripts/get_market.py
 python scripts/build_events.py
 python scripts/score.py
+python scripts/word_count.py
 python scripts/analyse.py
 python scripts/check_quotes.py
 python scripts/charts.py
@@ -76,6 +107,8 @@ scripts/get_statements.py   download every rate decision statement from rba.gov.
 scripts/get_market.py       download the cash rate, the Australian dollar and bond yields
 scripts/build_events.py     line each statement up with its decision and the market move
 scripts/score.py            score each statement with Qwen in LM Studio
+scripts/word_count.py       score each statement by counting words, into data/word_scores.csv
+scripts/governors.py        who was Governor on each date
 scripts/analyse.py          the regressions, written to results/results.json
 scripts/next_decision.py    finds the decision that came after each statement
 scripts/check_quotes.py     check Qwen's quotes against the statements, into results/quote_check.json

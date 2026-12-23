@@ -391,5 +391,166 @@
       }
     }
   },
-  "corr_outlook_same_day_change": 0.68
+  "corr_outlook_same_day_change": 0.68,
+  "word_count": {
+    "corr_with_model": 0.41,
+    "all": {
+      "model": {
+        "n": 246,
+        "r2": 0.202,
+        "coef": {
+          "Intercept": -0.004,
+          "outlook": 0.038,
+          "rate_change": 0.154
+        },
+        "p": {
+          "Intercept": 0.6999,
+          "outlook": 0.0044,
+          "rate_change": 0.093
+        }
+      },
+      "words": {
+        "n": 246,
+        "r2": 0.199,
+        "coef": {
+          "Intercept": -0.006,
+          "words": 0.081,
+          "rate_change": 0.193
+        },
+        "p": {
+          "Intercept": 0.5878,
+          "words": 0.0006,
+          "rate_change": 0.0018
+        }
+      },
+      "both": {
+        "n": 246,
+        "r2": 0.227,
+        "coef": {
+          "Intercept": -0.006,
+          "outlook": 0.035,
+          "words": 0.075,
+          "rate_change": 0.099
+        },
+        "p": {
+          "Intercept": 0.5873,
+          "outlook": 0.0092,
+          "words": 0.0014,
+          "rate_change": 0.2513
+        }
+      },
+      "neither": {
+        "n": 246,
+        "r2": 0.169,
+        "coef": {
+          "Intercept": -0.004,
+          "rate_change": 0.262
+        },
+        "p": {
+          "Intercept": 0.7081,
+          "rate_change": 0.0001
+        }
+      }
+    },
+    "since_2008": {
+      "model": {
+        "n": 200,
+        "r2": 0.423,
+        "coef": {
+          "Intercept": -0.003,
+          "outlook": 0.019,
+          "rate_change": 0.572
+        },
+        "p": {
+          "Intercept": 0.7636,
+          "outlook": 0.1896,
+          "rate_change": 0.0004
+        }
+      },
+      "words": {
+        "n": 200,
+        "r2": 0.431,
+        "coef": {
+          "Intercept": -0.003,
+          "words": 0.059,
+          "rate_change": 0.583
+        },
+        "p": {
+          "Intercept": 0.7448,
+          "words": 0.0046,
+          "rate_change": 0.0
+        }
+      },
+      "both": {
+        "n": 200,
+        "r2": 0.44,
+        "coef": {
+          "Intercept": -0.002,
+          "outlook": 0.02,
+          "words": 0.061,
+          "rate_change": 0.509
+        },
+        "p": {
+          "Intercept": 0.8781,
+          "outlook": 0.1743,
+          "words": 0.0024,
+          "rate_change": 0.0019
+        }
+      },
+      "neither": {
+        "n": 200,
+        "r2": 0.415,
+        "coef": {
+          "Intercept": -0.005,
+          "rate_change": 0.642
+        },
+        "p": {
+          "Intercept": 0.6437,
+          "rate_change": 0.0
+        }
+      }
+    }
+  },
+  "governors": {
+    "Fraser": {
+      "statements": 19,
+      "mean_outlook": -1.11,
+      "leaned_up": 3,
+      "then_rose": 0,
+      "leaned_down": 16,
+      "then_cut": 2
+    },
+    "Macfarlane": {
+      "statements": 23,
+      "mean_outlook": 0.13,
+      "leaned_up": 12,
+      "then_rose": 3,
+      "leaned_down": 11,
+      "then_cut": 4
+    },
+    "Stevens": {
+      "statements": 100,
+      "mean_outlook": -0.27,
+      "leaned_up": 14,
+      "then_rose": 7,
+      "leaned_down": 45,
+      "then_cut": 14
+    },
+    "Lowe": {
+      "statements": 78,
+      "mean_outlook": -0.19,
+      "leaned_up": 16,
+      "then_rose": 11,
+      "leaned_down": 33,
+      "then_cut": 6
+    },
+    "Bullock": {
+      "statements": 26,
+      "mean_outlook": 0.96,
+      "leaned_up": 19,
+      "then_rose": 6,
+      "leaned_down": 3,
+      "then_cut": 1
+    }
+  }
 }

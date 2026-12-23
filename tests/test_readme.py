@@ -20,7 +20,18 @@ def quotes():
     early, late = nxt["by_outlook_before_2008"]["2"], nxt["by_outlook_since_2008"]["2"]
     aud, y2 = (holds[k]["mean_by_last_move"] for k in ("aud_move_pct", "y2_bp"))
     p = {k: holds[k]["both"]["p"]["outlook"] for k in ("aud_move_pct", "y2_bp")}
-    return [
+    w, gov = r["word_count"], r["governors"]
+    model, words, both = (w["since_2008"][k] for k in ("model", "words", "both"))
+    rows = [f"| {name} | {g['statements']} | {g['then_rose']} of {g['leaned_up']} | {g['then_cut']} of {g['leaned_down']} |"
+            for name, g in gov.items()]
+    return rows + [
+        f"The two scores only loosely agree (correlation {w['corr_with_model']:.2f}).",
+        f"| Today's decision alone | {w['all']['neither']['r2']:.3f} | {w['since_2008']['neither']['r2']:.3f} |",
+        f"| Plus the model's score | {w['all']['model']['r2']:.3f} | {model['r2']:.3f} |",
+        f"| Plus the word count | {w['all']['words']['r2']:.3f} | {words['r2']:.3f} |",
+        f"| Plus both | {w['all']['both']['r2']:.3f} | {both['r2']:.3f} |",
+        f"since 2008 the word count's link is clear (p = {words['p']['words']:.3f}) and the model's isn't "
+        f"(p = {model['p']['outlook']:.2f}).",
         f"I scored the tone of all {len(ev)} of them",
         f"Of the {up['statements']} statements scored +2 (rises ahead), {up['next_was_rise']} were followed by a rise at the "
         f"next meeting and {up['next_was_hold']} by a hold.",
