@@ -391,6 +391,286 @@
       }
     }
   },
+  "priced_in": {
+    "from": "2001-09-05",
+    "to": "2022-12-06",
+    "all": {
+      "aud_move_pct": {
+        "surprise": {
+          "n": 180,
+          "r2": 0.228,
+          "coef": {
+            "Intercept": -0.096,
+            "surprise": 6.769
+          },
+          "p": {
+            "Intercept": 0.282,
+            "surprise": 0.0008
+          }
+        },
+        "surprise_and_tone": {
+          "n": 180,
+          "r2": 0.232,
+          "coef": {
+            "Intercept": -0.08,
+            "surprise": 6.742,
+            "outlook": 0.058
+          },
+          "p": {
+            "Intercept": 0.332,
+            "surprise": 0.0008,
+            "outlook": 0.44
+          }
+        }
+      },
+      "y2_bp": {
+        "surprise": {
+          "n": 177,
+          "r2": 0.416,
+          "coef": {
+            "Intercept": -1.978,
+            "surprise": 72.673
+          },
+          "p": {
+            "Intercept": 0.0006,
+            "surprise": 0.0
+          }
+        },
+        "surprise_and_tone": {
+          "n": 177,
+          "r2": 0.416,
+          "coef": {
+            "Intercept": -1.957,
+            "surprise": 72.635,
+            "outlook": 0.084
+          },
+          "p": {
+            "Intercept": 0.0005,
+            "surprise": 0.0,
+            "outlook": 0.8663
+          }
+        }
+      },
+      "y10_bp": {
+        "surprise": {
+          "n": 180,
+          "r2": 0.156,
+          "coef": {
+            "Intercept": -0.878,
+            "surprise": 33.949
+          },
+          "p": {
+            "Intercept": 0.0692,
+            "surprise": 0.0
+          }
+        },
+        "surprise_and_tone": {
+          "n": 180,
+          "r2": 0.163,
+          "coef": {
+            "Intercept": -1.005,
+            "surprise": 34.175,
+            "outlook": -0.481
+          },
+          "p": {
+            "Intercept": 0.0284,
+            "surprise": 0.0,
+            "outlook": 0.2798
+          }
+        }
+      }
+    },
+    "without_crisis_days": {
+      "aud_move_pct": {
+        "surprise": {
+          "n": 178,
+          "r2": 0.143,
+          "coef": {
+            "Intercept": 0.023,
+            "surprise": 4.402
+          },
+          "p": {
+            "Intercept": 0.6665,
+            "surprise": 0.0
+          }
+        },
+        "surprise_and_tone": {
+          "n": 178,
+          "r2": 0.143,
+          "coef": {
+            "Intercept": 0.021,
+            "surprise": 4.403,
+            "outlook": -0.008
+          },
+          "p": {
+            "Intercept": 0.6914,
+            "surprise": 0.0,
+            "outlook": 0.8735
+          }
+        }
+      },
+      "y2_bp": {
+        "surprise": {
+          "n": 175,
+          "r2": 0.298,
+          "coef": {
+            "Intercept": -1.56,
+            "surprise": 63.168
+          },
+          "p": {
+            "Intercept": 0.0059,
+            "surprise": 0.0
+          }
+        },
+        "surprise_and_tone": {
+          "n": 175,
+          "r2": 0.298,
+          "coef": {
+            "Intercept": -1.584,
+            "surprise": 63.185,
+            "outlook": -0.105
+          },
+          "p": {
+            "Intercept": 0.0046,
+            "surprise": 0.0,
+            "outlook": 0.8292
+          }
+        }
+      },
+      "y10_bp": {
+        "surprise": {
+          "n": 178,
+          "r2": 0.106,
+          "coef": {
+            "Intercept": -0.915,
+            "surprise": 30.177
+          },
+          "p": {
+            "Intercept": 0.0655,
+            "surprise": 0.0001
+          }
+        },
+        "surprise_and_tone": {
+          "n": 178,
+          "r2": 0.109,
+          "coef": {
+            "Intercept": -0.99,
+            "surprise": 30.234,
+            "outlook": -0.304
+          },
+          "p": {
+            "Intercept": 0.0407,
+            "surprise": 0.0001,
+            "outlook": 0.4622
+          }
+        }
+      }
+    },
+    "holds": {
+      "mean_surprise_by_last_move": {
+        "-1.0": 0.036,
+        "1.0": -0.017
+      },
+      "mean_move_by_last_move": {
+        "aud_move_pct": {
+          "-1.0": 0.325,
+          "1.0": -0.419
+        },
+        "y2_bp": {
+          "-1.0": 1.5,
+          "1.0": -5.568
+        }
+      },
+      "aud_move_pct": {
+        "surprise": {
+          "n": 126,
+          "r2": 0.065,
+          "coef": {
+            "Intercept": 0.105,
+            "surprise": 3.39
+          },
+          "p": {
+            "Intercept": 0.0737,
+            "surprise": 0.0012
+          }
+        },
+        "last_move": {
+          "n": 126,
+          "r2": 0.157,
+          "coef": {
+            "Intercept": -0.047,
+            "last_move": -0.372
+          },
+          "p": {
+            "Intercept": 0.6204,
+            "last_move": 0.0001
+          }
+        },
+        "surprise_and_last_move": {
+          "n": 126,
+          "r2": 0.171,
+          "coef": {
+            "Intercept": -0.063,
+            "surprise": 1.68,
+            "last_move": -0.328
+          },
+          "p": {
+            "Intercept": 0.4951,
+            "surprise": 0.2193,
+            "last_move": 0.0062
+          }
+        },
+        "n_by_last_move": {
+          "-1.0": 104,
+          "1.0": 22
+        }
+      },
+      "y2_bp": {
+        "surprise": {
+          "n": 124,
+          "r2": 0.091,
+          "coef": {
+            "Intercept": -0.586,
+            "surprise": 31.577
+          },
+          "p": {
+            "Intercept": 0.2413,
+            "surprise": 0.0012
+          }
+        },
+        "last_move": {
+          "n": 124,
+          "r2": 0.227,
+          "coef": {
+            "Intercept": -2.034,
+            "last_move": -3.534
+          },
+          "p": {
+            "Intercept": 0.0083,
+            "last_move": 0.0
+          }
+        },
+        "surprise_and_last_move": {
+          "n": 124,
+          "r2": 0.245,
+          "coef": {
+            "Intercept": -2.179,
+            "surprise": 15.28,
+            "last_move": -3.135
+          },
+          "p": {
+            "Intercept": 0.0031,
+            "surprise": 0.1896,
+            "last_move": 0.0011
+          }
+        },
+        "n_by_last_move": {
+          "-1.0": 102,
+          "1.0": 22
+        }
+      }
+    }
+  },
   "corr_outlook_same_day_change": 0.68,
   "word_count": {
     "corr_with_model": 0.41,

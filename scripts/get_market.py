@@ -1,9 +1,10 @@
 """Download the market data the mood scores get tested against.
 
-Writes three files to data/market/:
+Writes four files to data/market/:
   cash_rate_changes.csv  every cash rate decision since 1990 (date, change, rate)
   aud_daily.csv          AUD/USD and the trade-weighted index, daily since 1983
   bonds_daily.csv        2 and 10 year government bond yields, daily since 1995
+  ois_daily.csv          cash rate target and 1 month OIS, daily since July 2001
 All of it comes from the RBA's own statistics pages.
 """
 import html
@@ -84,8 +85,20 @@ def bonds() -> None:
     print("bond days:", len(df), df.date.min().date(), "to", df.date.max().date())
 
 
+def ois() -> None:
+    old = pd.read_excel(io.BytesIO(get(f"{BASE}/statistics/tables/xls-hist/f01dhist.xls")), header=None)
+    new = pd.read_csv(io.BytesIO(get(f"{BASE}/statistics/tables/csv/f1-data.csv")), header=None,
+                      encoding="cp1252", skiprows=1, names=range(40), engine="python")
+    want = {"target": "FIRMMCRTD", "ois1m": "FIRMMOIS1D"}
+    df = pd.concat([rba_table(old, want), rba_table(new, want)])
+    df = df.dropna(subset=["ois1m"]).drop_duplicates("date", keep="last").sort_values("date")
+    df.to_csv(OUT / "ois_daily.csv", index=False, date_format="%Y-%m-%d")
+    print("OIS days:", len(df), df.date.min().date(), "to", df.date.max().date())
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     cash_rate()
     aud()
     bonds()
+    ois()

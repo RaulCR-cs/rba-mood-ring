@@ -24,7 +24,20 @@ def quotes():
     model, words, both = (w["since_2008"][k] for k in ("model", "words", "both"))
     rows = [f"| {name} | {g['statements']} | {g['then_rose']} of {g['leaned_up']} | {g['then_cut']} of {g['leaned_down']} |"
             for name, g in gov.items()]
+    priced = r["priced_in"]
+    a, ph = priced["all"], priced["holds"]
+    short, move = ph["mean_surprise_by_last_move"], ph["mean_move_by_last_move"]
+    after_rise = ph["y2_bp"]["n_by_last_move"]["1.0"]
+    after_cut = ph["aud_move_pct"]["n_by_last_move"]["-1.0"]
+    calm = priced["without_crisis_days"]
     return rows + [
+        f"For {a['aud_move_pct']['surprise']['n']} statements between 2001 and 2022",
+        f"| The dollar | {a['aud_move_pct']['surprise']['r2']:.3f} | {calm['aud_move_pct']['surprise']['r2']:.3f} |",
+        f"| 2 year yields | {a['y2_bp']['surprise']['r2']:.3f} | {calm['y2_bp']['surprise']['r2']:.3f} |",
+        f"Before the {after_rise} holds that came after a rise, traders had priced in {-short['1.0']:.2f} of a point "
+        f"of a rise on average. Before the {after_cut} that came after a cut, {short['-1.0']:.2f} of a point of a cut.",
+        f"Yet after those same {after_rise} holds the dollar fell {-move['aud_move_pct']['1.0']:.2f}% and 2 year yields "
+        f"{-move['y2_bp']['1.0']:.1f} basis points, on average.",
         "The two scores only loosely agree.",
         f"| Today's decision alone | {w['all']['neither']['r2']:.3f} | {w['since_2008']['neither']['r2']:.3f} |",
         f"| Plus the model's score | {w['all']['model']['r2']:.3f} | {model['r2']:.3f} |",
@@ -61,6 +74,9 @@ class Readme(unittest.TestCase):
         for k in ("aud_move_pct", "y2_bp"):
             self.assertGreater(holds[k]["both"]["p"]["outlook"], 0.05)
         self.assertTrue(0.2 < w["corr_with_model"] < 0.6)
+        p = r["priced_in"]
+        for k in ("aud_move_pct", "y2_bp"):  # "the tone adds nothing"
+            self.assertGreater(p["all"][k]["surprise_and_tone"]["p"]["outlook"], 0.3)
 
     def test_quoted_numbers_match_the_saved_results(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

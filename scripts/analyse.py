@@ -61,6 +61,25 @@ for y in ["aud_move_pct", "y2_bp"]:
                        "both": fit(f"{y} ~ outlook + last_move", d),
                        "mean_by_last_move": d.groupby("last_move")[y].agg(["mean", "count"]).round(3).T.to_dict()}
 
+# The same tests against the surprise: the decision minus what was priced in.
+df["surprise"] = df.rate_change - df.priced_in
+priced = df.dropna(subset=["surprise"])
+held = priced[priced.rate_change == 0]
+out["priced_in"] = {"from": str(priced.date.min().date()), "to": str(priced.date.max().date())}
+for name, d in [("all", priced), ("without_crisis_days", priced[~priced.date.dt.strftime("%Y-%m-%d").isin(CRISIS_DAYS)])]:
+    out["priced_in"][name] = {
+        y: {"surprise": fit(f"{y} ~ surprise", d.dropna(subset=[y])),
+            "surprise_and_tone": fit(f"{y} ~ surprise + outlook", d.dropna(subset=[y]))}
+        for y in ["aud_move_pct", "y2_bp", "y10_bp"]}
+out["priced_in"]["holds"] = {
+    "mean_surprise_by_last_move": held.groupby("last_move").surprise.mean().round(3).to_dict(),
+    "mean_move_by_last_move": held.groupby("last_move")[["aud_move_pct", "y2_bp"]].mean().round(3).to_dict()}
+for y in ["aud_move_pct", "y2_bp"]:
+    d = held.dropna(subset=[y])
+    out["priced_in"]["holds"][y] = {"surprise": fit(f"{y} ~ surprise", d), "last_move": fit(f"{y} ~ last_move", d),
+                                    "surprise_and_last_move": fit(f"{y} ~ surprise + last_move", d),
+                                    "n_by_last_move": d.groupby("last_move").size().to_dict()}
+
 # Before 2008 a statement mostly meant rates had just moved, and after 2008 every
 # decision has one, so the two periods are shown apart as well as together.
 nxt = df.dropna(subset=["next_change"])

@@ -22,7 +22,18 @@ On hold days, markets move against the cycle. Across the 148 statements where th
 
 After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4.3 basis points on average (39 holds). After a run of cuts it went the other way: the dollar up 0.31% and yields up 1.7 basis points (109 holds, 107 with bond data). Once you account for which way rates last moved, the tone stops mattering.
 
-My read: in a run of rises, traders half expect another one, so a hold comes as a small surprise in the other direction. I can't confirm that without data on what markets expected before each meeting.
+## What the market expected
+
+The RBA also publishes a market rate that shows roughly what traders think the cash rate will be over the next month. That gives the surprise: what the RBA did, minus what was priced in the day before. For 180 statements between 2001 and 2022, this is how much of the day's ups and downs the surprise explains (1 would be all of it):
+
+| Market move | All statements | Without the two biggest crisis days |
+|---|---|---|
+| The dollar | 0.228 | 0.143 |
+| 2 year yields | 0.416 | 0.298 |
+
+Once you know the surprise, the tone adds nothing.
+
+It also killed my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't explain it, and I don't know yet what does.
 
 ## Against counting words
 
@@ -56,8 +67,8 @@ These are small groups, and each Governor faced a different rate cycle, so I wou
 ## How it works
 
 1. `scripts/get_statements.py` downloads every rate decision statement from rba.gov.au.
-2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983 and daily bond yields since 1995, all from the RBA.
-3. `scripts/build_events.py` lines each statement up with that day's decision and the market move from the trading day before.
+2. `scripts/get_market.py` downloads the cash rate history, the daily Australian dollar since 1983, daily bond yields since 1995 and the market's cash rate expectations since 2001, all from the RBA.
+3. `scripts/build_events.py` lines each statement up with that day's decision, what was priced in and the market move from the trading day before.
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
 5. `scripts/word_count.py` scores the same statements by counting words.
 6. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
@@ -73,7 +84,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 ## Limits
 
 - Market moves are daily. Intraday prices would isolate the statement better.
-- There's no data here on what markets expected before each meeting, so the surprise explanation is my reading of the pattern and hasn't been tested.
+- What traders expected only covers 2001 to 2022, because the RBA's table stops there. The rate looks a month ahead, so it can also include a bit of the meeting after.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
 - The scores are one model's reading. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
 - Two days dominate the dollar data: 7 October 2008 and 19 March 2020, both down about 7.4%. Both were cuts, so they aren't in the hold day results, and the all-statement results keep the same sign without them (`results/results.json`).
@@ -104,7 +115,8 @@ python -m unittest discover -s tests -t . -v
 
 ```
 scripts/get_statements.py   download every rate decision statement from rba.gov.au
-scripts/get_market.py       download the cash rate, the Australian dollar and bond yields
+scripts/get_market.py       download the cash rate, the Australian dollar, bond yields and market expectations
+scripts/priced_in.py        what traders expected the day before each statement
 scripts/build_events.py     line each statement up with its decision and the market move
 scripts/score.py            score each statement with Qwen in LM Studio
 scripts/word_count.py       score each statement by counting words, into data/word_scores.csv
@@ -123,7 +135,7 @@ tests/                      checks on the data and results, run on every push
 
 ## Next steps
 
-- Add market pricing from before each meeting (cash rate futures) so the surprise idea can be tested properly.
+- Find out why markets move on hold days after a rise, starting with what traders expected further ahead.
 - Use prices from just before and after the 2:30 pm release instead of daily closes.
 - Score each statement a second time, or with a second model, to see how stable the scores are.
 

@@ -9,3 +9,5 @@ data/score_run.log
 # internal working notes, kept local
 BRIEF.md
 NIGHT-LOG.md
+# other firms' prices: rebuilt by scripts/get_market.py
+data/market/ois_daily.csv

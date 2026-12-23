@@ -6,12 +6,15 @@ Writes data/events.csv, one row per statement:
   aud_before/aud_on   AUD/USD on the last trading day before and on the statement day
   aud_move_pct        percentage change between those two
   y2_move, y10_move   change in 2 and 10 year bond yields over the same days, in percentage points
+  priced_in           the rate change markets expected the day before (blank outside 2001 to 2022)
 The RBA dates each decision by when it takes effect, which can be a day or two
 after the statement, so a decision counts if it is dated 0 to 3 days later.
 """
 from pathlib import Path
 
 import pandas as pd
+
+from priced_in import priced_in
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
@@ -42,6 +45,8 @@ for e in ev.itertuples():
                  "aud_before": a0, "aud_on": a1, "aud_move_pct": round((a1 / a0 - 1) * 100, 3),
                  "y2_move": round(y2b - y2a, 3), "y10_move": round(y10b - y10a, 3)})
 out = pd.DataFrame(rows)
+ois = pd.read_csv(D / "market" / "ois_daily.csv", parse_dates=["date"])
+out["priced_in"] = priced_in(pd.to_datetime(out.date), ois).round(3)
 out.to_csv(D / "events.csv", index=False)
 print(len(out), "events;", out.rate_change.notna().sum(), "matched to a decision;",
       out.aud_move_pct.notna().sum(), "with an AUD move;", out.y2_move.notna().sum(), "with a bond move")

@@ -123,6 +123,19 @@ class ResultsTest(unittest.TestCase):
         self.assertAlmostEqual(y2["-1.0"]["mean"], 1.7, places=1)
         self.assertEqual(y2["-1.0"]["count"], 107)
 
+    def test_tone_adds_nothing_once_the_surprise_is_known(self):
+        p = self.r["priced_in"]["all"]
+        self.assertEqual(p["aud_move_pct"]["surprise"]["n"], 180)
+        self.assertGreater(p["aud_move_pct"]["surprise_and_tone"]["p"]["outlook"], 0.3)
+        self.assertGreater(p["y2_bp"]["surprise_and_tone"]["p"]["outlook"], 0.3)
+        self.assertLess(p["y2_bp"]["surprise"]["p"]["surprise"], 0.001)
+
+    def test_the_surprise_is_too_small_to_explain_the_hold_days(self):
+        h = self.r["priced_in"]["holds"]
+        self.assertLess(abs(h["mean_surprise_by_last_move"]["1.0"]), 0.05)
+        for y in ["aud_move_pct", "y2_bp"]:
+            self.assertLess(h[y]["surprise_and_last_move"]["p"]["last_move"], 0.01)
+
     def test_tone_drops_out_once_last_move_is_known(self):
         aud = self.r["holds"]["aud_move_pct"]["both"]["p"]["outlook"]
         y2 = self.r["holds"]["y2_bp"]["both"]["p"]["outlook"]
