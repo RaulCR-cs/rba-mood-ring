@@ -48,7 +48,7 @@ def quotes():
         f"| Plus the model's score | {w['all']['model']['r2']:.3f} | {model['r2']:.3f} |",
         f"| Plus the word count | {w['all']['words']['r2']:.3f} | {words['r2']:.3f} |",
         f"| Plus both | {w['all']['both']['r2']:.3f} | {both['r2']:.3f} |",
-        "Since 2008 the word count holds up and the model's score could just be luck.",
+        "Since 2008 the word count holds up and the model's first scores could just be luck.",
         f"I scored the tone of all {len(ev)} of them",
         f"Of the {up['statements']} statements scored +2 (rises ahead), {up['next_was_rise']} were followed by a rise at the "
         f"next meeting and {up['next_was_hold']} by a hold.",
