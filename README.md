@@ -95,7 +95,7 @@ These are small groups, and each Governor faced a different rate cycle, so I wou
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
 5. `scripts/score.py --prompt prompts/score_again.txt --out data/scores_again.jsonl` scores them again with the reworded instructions.
 6. `scripts/word_count.py` scores the same statements by counting words.
-7. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
+7. `scripts/analyse.py` checks whether the tone lines up with the market moves and writes `results/results.json`.
 8. `scripts/charts.py` draws the three charts.
 
 The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It took about 11 seconds a statement and cost nothing to run.
@@ -166,4 +166,4 @@ tests/                      checks on the data and results, run on every push
 - Get the Australian dollar's price just before and after the 2:30 pm release, not just interest rates.
 - Score the statements with a different model, not just different wording.
 
-Data: Reserve Bank of Australia. The release figures come from [Hambur and Haque, RDP 2023-04](https://www.rba.gov.au/publications/rdp/2023/2023-04.html), under CC BY 4.0. The views in that paper are the authors' and not the RBA's. Code: MIT licence.
+Data: Reserve Bank of Australia. The release figures come from [Hambur and Haque, RDP 2023-04](https://www.rba.gov.au/publications/rdp/2023/2023-04.html), under CC BY 4.0. The views in that paper are the authors' and not the RBA's. Code: MIT license.

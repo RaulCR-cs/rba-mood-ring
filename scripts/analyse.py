@@ -3,7 +3,7 @@
 Reads data/events.csv, data/scores.jsonl, data/scores_again.jsonl and data/word_scores.csv and writes
 results/results.json.
 Each market test is a regression of the move on the rate change and the tone
-score, with robust standard errors, so tone only counts for what the decision
+score, with error bars that allow for uneven noise, so tone only counts for what the decision
 itself doesn't explain.
 """
 import json
