@@ -1,8 +1,9 @@
-"""Draw the two README charts from the real data, into assets/.
+"""Draw the three README charts from the real data, into assets/.
 
 mood_ring.png  the cash rate since 1990, with every statement's tone score under it
 holds.png      the average market move on days the RBA held rates, split by
                which way its last move went
+release.png    each of those hold days with a release figure, one dot each
 """
 import json
 from pathlib import Path
@@ -73,6 +74,53 @@ def mood_ring():
     plt.close(fig)
 
 
+def fell_flat_rose(values):
+    values = np.asarray(values)
+    return int((values < 0).sum()), int((values == 0).sum()), int((values > 0).sum())
+
+
+def release():
+    moves = df.rate_change.where(df.rate_change != 0)
+    df["last_move"] = np.sign(moves.shift(1).ffill())
+    h = df[df.rate_change == 0].dropna(subset=["move3m_bp", "move2y_bp"])
+    groups = [(1, "after a rise"), (-1, "after a cut")]
+    panels = [("move3m_bp", "rate expected over the next 3 months"),
+              ("move2y_bp", "rate expected over the next 2 years")]
+    parts = [("fell", TONE[-1], INK), ("didn't move", TONE[0], INK), ("rose", TONE[2], PANEL)]
+    fig, axes = plt.subplots(2, 1, figsize=(11, 5.2), sharex=True, gridspec_kw={"hspace": 0.45})
+    for ax, (col, label) in zip(axes, panels):
+        for row, (g, _) in enumerate(groups):
+            counts = fell_flat_rose(h.loc[h.last_move == g, col])
+            left = 0.0
+            for n, (_, colour, text) in zip(counts, parts):
+                width = 100 * n / sum(counts)
+                ax.barh(row, width, left=left, height=0.62, color=colour, edgecolor=BG, linewidth=2)
+                if width >= 4:
+                    ax.text(left + width / 2, row, str(n), ha="center", va="center", fontsize=12,
+                            color=text, fontweight="semibold")
+                left += width
+        ax.set_yticks([0, 1])
+        ax.set_yticklabels([f"{name}, {(h.last_move == g).sum()} holds" for g, name in groups])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 100)
+        ax.set_xticks([])
+        ax.set_title(label, loc="left", color=INK, fontsize=12)
+        for side in ax.spines.values():
+            side.set_visible(False)
+        ax.tick_params(length=0)
+        ax.set_facecolor(BG)
+    fig.suptitle("Which way traders' expected rate went when the RBA held", x=0.04, y=0.97, ha="left",
+                 fontsize=15, color=INK, fontweight="semibold")
+    fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for _, c, _ in parts], [n for n, _, _ in parts],
+               loc="upper left", bbox_to_anchor=(0.032, 0.91), ncols=3, frameon=False)
+    fig.text(0.04, 0.02, "Number of hold days, 2001 to 2019, measured from 30 minutes before the release to 90 minutes "
+             "after.\nSource: Hambur and Haque, RBA research paper 2023-04, CC BY 4.0.", ha="left", color=MUTE,
+             fontsize=9.5)
+    fig.subplots_adjust(left=0.19, right=0.98, top=0.76, bottom=0.13)
+    fig.savefig(OUT / "release.png", dpi=170)
+    plt.close(fig)
+
+
 def holds():
     df["y2_bp"] = df.y2_move * 100
     moves = df.rate_change.where(df.rate_change != 0)
@@ -112,4 +160,5 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     mood_ring()
     holds()
+    release()
     print("saved", [p.name for p in OUT.glob("*.png")])

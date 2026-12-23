@@ -34,6 +34,18 @@ class Release(unittest.TestCase):
         # two separate sources for the same news: wrong dates would break this
         self.assertGreater(both.move3m_bp.corr(surprise), 0.85)
 
+    def test_counts_days_that_fell_stayed_flat_and_rose(self):
+        from charts import fell_flat_rose
+        self.assertEqual(fell_flat_rose([-4.0, -0.5, 0.0, 0.0, 0.0, 2.0]), (2, 3, 1))
+
+
+class SavedShares(unittest.TestCase):
+    def test_release_explains_more_of_the_yield_than_the_dollar(self):
+        import json
+        saved = json.loads((ROOT / "results" / "results.json").read_text(encoding="utf-8"))["release"]["explains"]
+        self.assertGreater(saved["y2_yield"], saved["dollar"])
+        self.assertTrue(0 < saved["dollar"] < saved["y2_yield"] < 1)
+
 
 if __name__ == "__main__":
     unittest.main()

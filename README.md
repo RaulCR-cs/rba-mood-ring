@@ -46,6 +46,8 @@ An [RBA research paper](https://www.rba.gov.au/publications/rdp/2023/2023-04.htm
 
 On 18 of those 22 days the 2 year figure fell. So traders had the day's decision about right, then lowered where they saw rates going as soon as the statement was out. That explains a fair part of why yields fell, and less of why the dollar did. These figures show that expectations moved, not which words moved them.
 
+![How many hold days traders' expected rate fell, stayed put or rose, after a rise and after a cut](assets/release.png)
+
 ## Against counting words
 
 The model is big, so I checked it against something much simpler. For each clause about the economy (inflation, growth, jobs, demand and so on), the word count notes whether it sits next to a word for up or a word for down. Sentences about the decision itself are left out. The two scores only loosely agree.
@@ -83,7 +85,7 @@ These are small groups, and each Governor faced a different rate cycle, so I wou
 4. `scripts/score.py` sends each statement to Qwen 3.8 27B in LM Studio. It scores what the wording says about the next move, from -2 (cuts ahead) to +2 (rises ahead). It's told to ignore the decision itself, since every statement opens with it.
 5. `scripts/word_count.py` scores the same statements by counting words.
 6. `scripts/analyse.py` runs the regressions (robust standard errors) and writes `results/results.json`.
-7. `scripts/charts.py` draws the two charts.
+7. `scripts/charts.py` draws the three charts.
 
 The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It took about 11 seconds a statement and cost nothing to run.
 
@@ -136,12 +138,12 @@ scripts/governors.py        who was Governor on each date
 scripts/analyse.py          the regressions, written to results/results.json
 scripts/next_decision.py    finds the decision that came after each statement
 scripts/check_quotes.py     check Qwen's quotes against the statements, into results/quote_check.json
-scripts/charts.py           draw the two charts into assets/
+scripts/charts.py           draw the three charts into assets/
 prompts/score.txt           the instructions Qwen gets with each statement
 data/                       the market data, the matched events and the scores
 results/results.json        the regression results
 results/quote_check.json    the quote check, with every miss listed
-assets/                     the two charts
+assets/                     the three charts
 tests/                      checks on the data and results, run on every push
 ```
 

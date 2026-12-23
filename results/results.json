@@ -834,6 +834,10 @@
     }
   },
   "release": {
+    "explains": {
+      "y2_yield": 0.462,
+      "dollar": 0.206
+    },
     "statements": 144,
     "holds": {
       "after_rise": {
