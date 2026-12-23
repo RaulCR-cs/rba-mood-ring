@@ -14,19 +14,19 @@ Every time the Reserve Bank of Australia announces a rate decision, it puts out 
 
 The tone tracks the rate cycle closely, but it's only a rough guide to the next decision. Of the 46 statements scored +2 (rises ahead), 22 were followed by a rise at the next meeting and 24 by a hold. The cut side is weaker: of the 37 scored -2, 5 were followed by a cut and 32 by a hold.
 
-It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period (p = 0.004), but since 2008 I can't tell its effect from chance (p = 0.19).
+It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period, but since 2008 it could just be luck.
 
-On hold days, markets move against the cycle. Across the 148 statements where the RBA left rates alone, a more hawkish tone went with a weaker dollar and lower 2 year yields. That link comes from the rate cycle, and the split below is by which way rates were last moving:
+On hold days, markets move against the cycle. Across the 148 statements where the RBA left rates alone, a tone pointing to higher rates went with a weaker dollar and lower 2 year yields. That link comes from the rate cycle, and the split below is by which way rates were last moving:
 
 ![Average market move on days the RBA held rates](assets/holds.png)
 
-After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4.3 basis points on average (39 holds). After a run of cuts it went the other way: the dollar up 0.31% and yields up 1.7 basis points (109 holds, 107 with bond data). With the last move in the model, the tone's effect drops to about zero (p = 0.76 for the dollar, 0.70 for yields).
+After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4.3 basis points on average (39 holds). After a run of cuts it went the other way: the dollar up 0.31% and yields up 1.7 basis points (109 holds, 107 with bond data). Once you account for which way rates last moved, the tone stops mattering.
 
-My read: in a run of rises, traders half expect another one, so a hold lands as a small dovish surprise. I can't confirm that without data on what markets expected before each meeting.
+My read: in a run of rises, traders half expect another one, so a hold comes as a small surprise in the other direction. I can't confirm that without data on what markets expected before each meeting.
 
 ## Against counting words
 
-The model is big, so I checked it against something much simpler. For each clause about the economy (inflation, growth, jobs, demand and so on), the word count notes whether it sits next to a word for up or a word for down. Sentences about the decision itself are left out. The two scores only loosely agree (correlation 0.41).
+The model is big, so I checked it against something much simpler. For each clause about the economy (inflation, growth, jobs, demand and so on), the word count notes whether it sits next to a word for up or a word for down. Sentences about the decision itself are left out. The two scores only loosely agree.
 
 The counting did about as well as the model at pointing to the next decision. This is the share of the ups and downs in the next move that each explains (1 would be all of it):
 
@@ -37,7 +37,7 @@ The counting did about as well as the model at pointing to the next decision. Th
 | Plus the word count | 0.199 | 0.431 |
 | Plus both | 0.227 | 0.440 |
 
-Most of it comes from today's decision, and each score adds a little. Over the whole period they're level, but since 2008 the word count's link is clear (p = 0.005) and the model's isn't (p = 0.19). With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
+Most of it comes from today's decision, and each score adds a little. Over the whole period they're level. Since 2008 the word count holds up and the model's score could just be luck. With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
 
 ## By Governor
 
