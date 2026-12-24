@@ -18,8 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 OUT.mkdir(exist_ok=True)
 
-# Burgundy look used across the other projects. The tone colours were checked
-# with the dataviz palette validator on the panel colour.
+# Burgundy look used across the other projects. The tone colors were checked
+# with the dataviz palette validator on the panel color.
 BG, PANEL, INK, MUTE, GRID = "#efdfe3", "#f6ecee", "#240a13", "#5e2d3a", "#e3ccd2"
 TONE = {-2: "#946300", -1: "#cc9a20", 0: "#b3a5a9", 1: "#d46485", 2: "#9c2a48"}
 plt.rcParams.update({"font.family": "Segoe UI", "font.size": 11, "text.color": INK,
