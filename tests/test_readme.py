@@ -31,12 +31,15 @@ def quotes():
     after_cut = ph["aud_move_pct"]["n_by_last_move"]["-1.0"]
     calm = priced["without_crisis_days"]
     rise, cut = (r["release"]["holds"][k] for k in ("after_rise", "after_cut"))
+    first, second = check["first"], check["second"]
+    small = sum(p["only_small_words"] for p in first["paraphrases"])
+    roll = r["rolling"]
     return rows + [
         f"| Change on hold days, basis points | After a rise ({rise['n']}) | After a cut ({cut['n']}) |",
         f"| Rate expected over the next 3 months | {rise['move3m_bp']:+.1f} | {cut['move3m_bp']:+.1f} |",
         f"| Rate expected over the next 2 years | {rise['move2y_bp']:+.1f} | {cut['move2y_bp']:+.1f} |",
         f"On {rise['move2y_fell']} of those {rise['n']} days the 2 year figure fell.",
-        f"For {a['aud_move_pct']['surprise']['n']} statements between 2001 and 2022",
+        f"That's {a['aud_move_pct']['surprise']['n']} statements for the dollar and {a['y2_bp']['surprise']['n']} for 2 year yields",
         f"| The dollar | {a['aud_move_pct']['surprise']['r2']:.3f} | {calm['aud_move_pct']['surprise']['r2']:.3f} |",
         f"| 2 year yields | {a['y2_bp']['surprise']['r2']:.3f} | {calm['y2_bp']['surprise']['r2']:.3f} |",
         f"Before the {after_rise} holds that came after a rise, traders had priced in {-short['1.0']:.2f} of a point "
@@ -62,7 +65,14 @@ def quotes():
         f"the dollar up {aud['-1.0']['mean']:.2f}% and yields up {y2['-1.0']['mean']:.1f} basis points "
         f"({aud['-1.0']['count']:.0f} holds, {y2['-1.0']['count']:.0f} with bond data).",
         "Once you account for which way rates last moved, the tone stops mattering.",
-        f"{check['word_for_word']} of the {check['pieces']} pieces appear word for word. Of the other {len(check['misses'])},",
+        f"In the first run {first['word_for_word']} of the {first['pieces']} pieces appear word for word, "
+        f"and in the second {second['word_for_word']} of {second['pieces']}.",
+        f"Read the other {len(first['paraphrases']) + len(second['paraphrases'])} as the model's paraphrase, not the Bank's words.",
+        f"Of the first run's {len(first['paraphrases'])}, {small} only drop small words",
+        f"the average miss from {roll['second']['today_only']['mean_miss_bp']:.1f} to "
+        f"{roll['second']['with_score']['mean_miss_bp']:.1f} basis points",
+        f"{roll['second']['today_only']['rms_miss_bp']:.1f} down to {roll['second']['with_score']['rms_miss_bp']:.1f}",
+        f"{roll['first']['with_score']['mean_miss_bp']:.1f} and {roll['first']['with_score']['rms_miss_bp']:.1f}",
         f"None of the {(ev['rate_change'] < 0).sum()} statements announcing a cut",
         f"none of the {(ev['rate_change'] > 0).sum()} announcing a rise",
     ]
@@ -82,6 +92,13 @@ class Readme(unittest.TestCase):
         p = r["priced_in"]
         for k in ("aud_move_pct", "y2_bp"):  # "the tone showed little extra"
             self.assertGreater(p["all"][k]["surprise_and_tone"]["p"]["outlook"], 0.3)
+            # "two fewer in each without the crisis days"
+            self.assertEqual(p["all"][k]["surprise"]["n"] - p["without_crisis_days"][k]["surprise"]["n"], 2)
+        for run in ("first", "second"):  # "the score didn't clearly help"
+            alone, scored = r["rolling"][run]["today_only"], r["rolling"][run]["with_score"]
+            self.assertEqual(alone["predictions"], 200)
+            self.assertGreater(scored["mean_miss_bp"], alone["mean_miss_bp"])
+            self.assertLess(scored["rms_miss_bp"], alone["rms_miss_bp"])
 
     def test_quoted_numbers_match_the_saved_results(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")

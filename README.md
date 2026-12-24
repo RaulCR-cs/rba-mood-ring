@@ -24,7 +24,7 @@ After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4
 
 ## What the market expected
 
-The RBA also publishes a market rate that shows roughly what traders think the cash rate will be over the next month. That gives the surprise: what the RBA did, minus what was priced in the day before. For 180 statements between 2001 and 2022, this is how much of the day's ups and downs the surprise explains (1 would be all of it):
+The RBA also publishes a market rate that shows roughly what traders think the cash rate will be over the next month. That gives the surprise: what the RBA did, minus what was priced in the day before. This is how much of the day's ups and downs the surprise explains, from 2001 to 2022 (1 would be all of it). That's 180 statements for the dollar and 177 for 2 year yields, and two fewer in each without the crisis days:
 
 | Market move | All statements | Without the two biggest crisis days |
 |---|---|---|
@@ -73,6 +73,8 @@ The market results hold up. Once you know the surprise, the tone still shows lit
 
 The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. Nine of those 11 came from 2022 and 2023, one run of rate rises, so it's a small sample. So how well the tone points to the next move depends partly on the wording of the instructions.
 
+The harder test is guessing without seeing the future. I predicted each of the last 200 next decisions using only earlier statements, once from today's decision alone and once with the score added. With the second scores, adding it took the average miss from 10.2 to 11.7 basis points, so it did worse. A measure that counts big misses more heavily went from 17.5 down to 17.2, only slightly better. The first scores showed the same pattern (10.9 and 17.4). So the tone isn't a proven forecasting tool.
+
 ## By Governor
 
 How often a statement that leaned one way was followed by a move that way at the next meeting, using the model's scores:
@@ -102,7 +104,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 
 ## Checking the model
 
-- Each score comes with a short reason quoting the statement. `scripts/check_quotes.py` looks for every quote in the text, splitting phrases with "..." at the dots: 480 of the 512 pieces appear word for word. Of the other 32, 13 only drop small words like "the". The other 19 are paraphrases, such as 'weak momentum' for "momentum in economic activity is weak".
+- Each score comes with a short reason quoting the statement. `scripts/check_quotes.py` looks for every quote in the text, splitting phrases with "..." at the dots. In the first run 480 of the 512 pieces appear word for word, and in the second 235 of 239. Read the other 36 as the model's paraphrase, not the Bank's words. Of the first run's 32, 13 only drop small words like "the". The rest change more, such as 'weak momentum' for "momentum in economic activity is weak".
 - None of the 54 statements announcing a cut got a "rises ahead" score, and none of the 45 announcing a rise got a "cuts ahead" score.
 
 ## Limits
@@ -156,7 +158,7 @@ prompts/score.txt           the instructions Qwen gets with each statement
 prompts/score_again.txt     the reworded instructions for the second run
 data/                       the market data, the matched events and the scores
 results/results.json        the regression results
-results/quote_check.json    the quote check, with every miss listed
+results/quote_check.json    the quote check for both runs, with each paraphrase listed
 assets/                     the three charts
 tests/                      checks on the data and results, run on every push
 ```

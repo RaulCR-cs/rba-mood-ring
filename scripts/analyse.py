@@ -140,6 +140,22 @@ for y in ["aud_move_pct", "y2_bp"]:
     second["tone_p_on_holds_given_last_move"][y] = fit(f"{y} ~ outlook + last_move", held2)["p"]["outlook"]
 out["second_run"] = second
 
+
+def predict_in_turn(d: pd.DataFrame, cols: list, count: int = 200) -> dict:
+    """Predict each of the last `count` next decisions from earlier statements only."""
+    d = d.dropna(subset=["next_change"]).sort_values("date")
+    x, y = np.c_[np.ones(len(d)), d[cols]], d["next_change"].to_numpy()
+    miss = np.array([y[i] - x[i] @ np.linalg.lstsq(x[:i], y[:i], rcond=None)[0]
+                     for i in range(len(d) - count, len(d))]) * 100  # basis points
+    return {"predictions": count, "mean_miss_bp": round(float(np.abs(miss).mean()), 2),
+            "rms_miss_bp": round(float(np.sqrt((miss ** 2).mean())), 2)}
+
+
+# Does the score help when it can't see the future?
+out["rolling"] = {run: {"today_only": predict_in_turn(d, ["rate_change"]),
+                        "with_score": predict_in_turn(d, ["rate_change", "outlook"])}
+                  for run, d in [("first", df), ("second", df2)]}
+
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "results.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
 
@@ -162,6 +178,7 @@ for name, g in out["governors"].items():
     print(f"{name:11s} {g}")
 print(f"second run agreement: {second['agreement']['outlook']}")
 print(f"second run next decision: {second['next_decision']['second']}")
+print(f"predicting in turn: {out['rolling']}")
 for y in ["aud_move_pct", "y2_bp"]:
     h = out["holds"][y]
     print(f"holds {y}: tone alone {h['tone_only']['coef']['outlook']:+.3f} (p {h['tone_only']['p']['outlook']:.3f}),"

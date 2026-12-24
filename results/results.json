@@ -932,5 +932,31 @@
       "aud_move_pct": 0.5289,
       "y2_bp": 0.8207
     }
+  },
+  "rolling": {
+    "first": {
+      "today_only": {
+        "predictions": 200,
+        "mean_miss_bp": 10.16,
+        "rms_miss_bp": 17.54
+      },
+      "with_score": {
+        "predictions": 200,
+        "mean_miss_bp": 10.87,
+        "rms_miss_bp": 17.37
+      }
+    },
+    "second": {
+      "today_only": {
+        "predictions": 200,
+        "mean_miss_bp": 10.16,
+        "rms_miss_bp": 17.54
+      },
+      "with_score": {
+        "predictions": 200,
+        "mean_miss_bp": 11.65,
+        "rms_miss_bp": 17.2
+      }
+    }
   }
 }

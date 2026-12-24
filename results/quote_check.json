@@ -1,134 +1,194 @@
 {
-  "pieces": 512,
-  "word_for_word": 480,
-  "misses": [
-    {
-      "id": "mr-92-18",
-      "quote": "has not developed the momentum expected"
-    },
-    {
-      "id": "mr-00-08",
-      "quote": "more in direction of inflation concerns"
-    },
-    {
-      "id": "mr-02-10",
-      "quote": "overheating in housing market"
-    },
-    {
-      "id": "mr-07-21",
-      "quote": "remains concerned about inflation"
-    },
-    {
-      "id": "mr-08-27",
-      "quote": "subdued private demand"
-    },
-    {
-      "id": "mr-10-11",
-      "quote": "upper half of target zone"
-    },
-    {
-      "id": "mr-10-12",
-      "quote": "upper half of target zone"
-    },
-    {
-      "id": "mr-11-01",
-      "quote": "consistent with medium-term objective"
-    },
-    {
-      "id": "mr-11-03",
-      "quote": "consistent with target"
-    },
-    {
-      "id": "mr-11-16",
-      "quote": "remains concerned about medium-term outlook"
-    },
-    {
-      "id": "mr-11-16",
-      "quote": "prudent to maintain current setting"
-    },
-    {
-      "id": "mr-11-19",
-      "quote": "concerned about medium-term outlook"
-    },
-    {
-      "id": "mr-11-28",
-      "quote": "likelihood of further material slowing in global growth has increased"
-    },
-    {
-      "id": "mr-12-33",
-      "quote": "risks to outlook are still seen to be on the downside"
-    },
-    {
-      "id": "mr-13-12",
-      "quote": "easier financial conditions will contribute to a strengthening of growth"
-    },
-    {
-      "id": "mr-13-13",
-      "quote": "easier financial conditions will contribute to a strengthening of growth"
-    },
-    {
-      "id": "mr-13-15",
-      "quote": "consistent with target"
-    },
-    {
-      "id": "mr-13-23",
-      "quote": "consistent with medium-term target"
-    },
-    {
-      "id": "mr-13-25",
-      "quote": "consistent with medium-term target"
-    },
-    {
-      "id": "mr-16-26",
-      "quote": "subdued global growth"
-    },
-    {
-      "id": "mr-18-27",
-      "quote": "unchanged would be consistent with sustainable growth"
-    },
-    {
-      "id": "mr-20-06",
-      "quote": "support employment"
-    },
-    {
-      "id": "mr-20-11",
-      "quote": "confident inflation will be sustainably within target"
-    },
-    {
-      "id": "mr-21-01",
-      "quote": "unemployment remains higher"
-    },
-    {
-      "id": "mr-21-14",
-      "quote": "not increase until sustainably within target"
-    },
-    {
-      "id": "mr-21-19",
-      "quote": "not increase cash rate until inflation sustainably within target"
-    },
-    {
-      "id": "mr-22-02",
-      "quote": "not increase until sustainably within target"
-    },
-    {
-      "id": "mr-23-19",
-      "quote": "some further tightening may be required"
-    },
-    {
-      "id": "mr-24-12",
-      "quote": "weak momentum"
-    },
-    {
-      "id": "mr-25-27",
-      "quote": "remains a little tight"
-    },
-    {
-      "id": "mr-25-27",
-      "quote": "uncertain outlook"
-    },
-    {
-      "id": "mr-25-27",
-      "quote": "persistent inflation"
-    }
-  ]
+  "first": {
+    "pieces": 512,
+    "word_for_word": 480,
+    "paraphrases": [
+      {
+        "id": "mr-92-18",
+        "quote": "has not developed the momentum expected",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-00-08",
+        "quote": "more in direction of inflation concerns",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-02-10",
+        "quote": "overheating in housing market",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-07-21",
+        "quote": "remains concerned about inflation",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-08-27",
+        "quote": "subdued private demand",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-10-11",
+        "quote": "upper half of target zone",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-10-12",
+        "quote": "upper half of target zone",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-11-01",
+        "quote": "consistent with medium-term objective",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-11-03",
+        "quote": "consistent with target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-11-16",
+        "quote": "remains concerned about medium-term outlook",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-11-16",
+        "quote": "prudent to maintain current setting",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-11-19",
+        "quote": "concerned about medium-term outlook",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-11-28",
+        "quote": "likelihood of further material slowing in global growth has increased",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-12-33",
+        "quote": "risks to outlook are still seen to be on the downside",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-13-12",
+        "quote": "easier financial conditions will contribute to a strengthening of growth",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-13-13",
+        "quote": "easier financial conditions will contribute to a strengthening of growth",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-13-15",
+        "quote": "consistent with target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-13-23",
+        "quote": "consistent with medium-term target",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-13-25",
+        "quote": "consistent with medium-term target",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-16-26",
+        "quote": "subdued global growth",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-18-27",
+        "quote": "unchanged would be consistent with sustainable growth",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-20-06",
+        "quote": "support employment",
+        "only_small_words": true
+      },
+      {
+        "id": "mr-20-11",
+        "quote": "confident inflation will be sustainably within target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-21-01",
+        "quote": "unemployment remains higher",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-21-14",
+        "quote": "not increase until sustainably within target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-21-19",
+        "quote": "not increase cash rate until inflation sustainably within target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-22-02",
+        "quote": "not increase until sustainably within target",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-23-19",
+        "quote": "some further tightening may be required",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-24-12",
+        "quote": "weak momentum",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-25-27",
+        "quote": "remains a little tight",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-25-27",
+        "quote": "uncertain outlook",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-25-27",
+        "quote": "persistent inflation",
+        "only_small_words": false
+      }
+    ]
+  },
+  "second": {
+    "pieces": 239,
+    "word_for_word": 235,
+    "paraphrases": [
+      {
+        "id": "mr-98-16",
+        "quote": "it is likely that growth in australia will slow",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-11-03",
+        "quote": "subdued credit growth",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-15-08",
+        "quote": "reinforce encouraging trends",
+        "only_small_words": false
+      },
+      {
+        "id": "mr-16-30",
+        "quote": "subdued business investment",
+        "only_small_words": false
+      }
+    ]
+  }
 }
