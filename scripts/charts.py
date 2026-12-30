@@ -1,6 +1,6 @@
 """Draw the three README charts from the real data, into assets/.
 
-mood_ring.png  the cash rate since 1990, colored by the latest statement's tone score
+rba_ring.png  the cash rate since 1990, colored by the latest statement's tone score
 holds.png      the average market move on days the RBA held rates, split by
                which way its last move went
 release.png    how those hold days split by the release figure, as stacked bars
@@ -56,7 +56,7 @@ def tone_pieces(rate_dates, rates, said_dates, tones, end):
     return pieces
 
 
-def mood_ring():
+def rba_ring():
     fig, ax = plt.subplots(figsize=(12, 6.2))
     end = pd.Timestamp("2026-12-31")
     pieces = tone_pieces(cash.date, cash.level, df.date, df.outlook, end)
@@ -84,7 +84,7 @@ def mood_ring():
     fig.text(0.07, 0.018, "Before 2008 the RBA mostly spoke only when it moved rates, so those colors last longer. "
              "Source: Reserve Bank of Australia.", ha="left", color=MUTE, fontsize=9.5)
     fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.11)
-    fig.savefig(OUT / "mood_ring.png", dpi=170)
+    fig.savefig(OUT / "rba_ring.png", dpi=170)
     plt.close(fig)
 
 
@@ -172,7 +172,7 @@ def holds():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    mood_ring()
+    rba_ring()
     holds()
     release()
     print("saved", [p.name for p in OUT.glob("*.png")])

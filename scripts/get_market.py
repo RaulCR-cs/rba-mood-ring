@@ -25,7 +25,7 @@ warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "market"
 BASE = "https://www.rba.gov.au"
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rba-mood-ring student project"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rba-ring student project"}
 FX_FILES = ["1983-1986", "1987-1990", "1991-1994", "1995-1998", "1999-2002", "2003-2006",
             "2007-2009", "2010-2013", "2014-2017", "2018-2022", "2023-current"]
 

@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "statements"
 BASE = "https://www.rba.gov.au"
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rba-mood-ring student project"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) rba-ring student project"}
 
 
 def get(url: str) -> str:
