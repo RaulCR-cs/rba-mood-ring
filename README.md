@@ -1,4 +1,4 @@
-# RBA mood ring
+# RBA ring
 
 [![tests](https://github.com/RaulCR-cs/rba-mood-ring/actions/workflows/tests.yml/badge.svg)](https://github.com/RaulCR-cs/rba-mood-ring/actions/workflows/tests.yml)
 
