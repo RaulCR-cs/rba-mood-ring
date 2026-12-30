@@ -120,7 +120,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 - The dollar and bond yield moves are daily. The release figures are a closer look, but they're interest rates only and stop in 2019.
 - What traders expected only covers 2001 to 2022, because the RBA's table stops there. The rate looks a month ahead, so it can also include a bit of the meeting after.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
-- Two cuts in early 1990 were announced as a range (0.50 to 1.00 points, then 1.00 to 1.50). I use the middle. Using either end instead moves the average misses above by 0.05 basis points at most, and nothing I conclude changes.
+- Two cuts in early 1990 were announced as a range (0.50 to 1.00 points, then 1.00 to 1.50). I use the middle. Using either end instead moves the miss figures above by less than 0.1 basis points, and nothing I conclude changes.
 - The scores are one model's reading, and rewording the instructions moves some of them. The tables and charts above use the first run. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
 - Two days dominate the dollar data: 7 October 2008 and 19 March 2020, both down about 7.4%. Both were cuts, so they aren't in the hold day results, and the all-statement results keep the same sign without them (`results/results.json`).
 
