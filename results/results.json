@@ -3,16 +3,16 @@
     "all": {
       "aud_move_pct": {
         "n": 247,
-        "r2": 0.101,
+        "r2": 0.099,
         "coef": {
-          "Intercept": 0.037,
-          "rate_change": 1.409,
-          "outlook": -0.15
+          "Intercept": 0.038,
+          "rate_change": 1.358,
+          "outlook": -0.144
         },
         "p": {
-          "Intercept": 0.5201,
-          "rate_change": 0.004,
-          "outlook": 0.0801
+          "Intercept": 0.5079,
+          "rate_change": 0.0044,
+          "outlook": 0.0889
         }
       },
       "y2_bp": {
@@ -47,16 +47,16 @@
     "without_crisis_days": {
       "aud_move_pct": {
         "n": 245,
-        "r2": 0.083,
+        "r2": 0.082,
         "coef": {
-          "Intercept": 0.078,
-          "rate_change": 1.044,
-          "outlook": -0.139
+          "Intercept": 0.079,
+          "rate_change": 1.013,
+          "outlook": -0.135
         },
         "p": {
-          "Intercept": 0.111,
+          "Intercept": 0.1058,
           "rate_change": 0.0001,
-          "outlook": 0.0106
+          "outlook": 0.0127
         }
       },
       "y2_bp": {
@@ -136,16 +136,16 @@
   "next_decision": {
     "regression": {
       "n": 246,
-      "r2": 0.202,
+      "r2": 0.203,
       "coef": {
         "Intercept": -0.004,
         "outlook": 0.038,
-        "rate_change": 0.154
+        "rate_change": 0.153
       },
       "p": {
-        "Intercept": 0.6999,
-        "outlook": 0.0044,
-        "rate_change": 0.093
+        "Intercept": 0.7164,
+        "outlook": 0.0037,
+        "rate_change": 0.0865
       }
     },
     "by_outlook": {
@@ -182,16 +182,16 @@
     },
     "regression_before_2008": {
       "n": 46,
-      "r2": 0.09,
+      "r2": 0.086,
       "coef": {
-        "Intercept": -0.044,
-        "outlook": 0.05,
-        "rate_change": -0.061
+        "Intercept": -0.041,
+        "outlook": 0.044,
+        "rate_change": -0.038
       },
       "p": {
-        "Intercept": 0.1387,
-        "outlook": 0.023,
-        "rate_change": 0.3222
+        "Intercept": 0.1649,
+        "outlook": 0.0523,
+        "rate_change": 0.5657
       }
     },
     "by_outlook_before_2008": {
@@ -671,52 +671,52 @@
       }
     }
   },
-  "corr_outlook_same_day_change": 0.68,
+  "corr_outlook_same_day_change": 0.67,
   "word_count": {
     "corr_with_model": 0.41,
     "all": {
       "model": {
         "n": 246,
-        "r2": 0.202,
+        "r2": 0.203,
         "coef": {
           "Intercept": -0.004,
           "outlook": 0.038,
-          "rate_change": 0.154
+          "rate_change": 0.153
         },
         "p": {
-          "Intercept": 0.6999,
-          "outlook": 0.0044,
-          "rate_change": 0.093
+          "Intercept": 0.7164,
+          "outlook": 0.0037,
+          "rate_change": 0.0865
         }
       },
       "words": {
         "n": 246,
-        "r2": 0.199,
+        "r2": 0.2,
         "coef": {
-          "Intercept": -0.006,
+          "Intercept": -0.005,
           "words": 0.081,
-          "rate_change": 0.193
+          "rate_change": 0.19
         },
         "p": {
-          "Intercept": 0.5878,
-          "words": 0.0006,
+          "Intercept": 0.6031,
+          "words": 0.0007,
           "rate_change": 0.0018
         }
       },
       "both": {
         "n": 246,
-        "r2": 0.227,
+        "r2": 0.228,
         "coef": {
-          "Intercept": -0.006,
+          "Intercept": -0.005,
           "outlook": 0.035,
-          "words": 0.075,
+          "words": 0.074,
           "rate_change": 0.099
         },
         "p": {
-          "Intercept": 0.5873,
-          "outlook": 0.0092,
-          "words": 0.0014,
-          "rate_change": 0.2513
+          "Intercept": 0.5982,
+          "outlook": 0.008,
+          "words": 0.0016,
+          "rate_change": 0.2384
         }
       },
       "neither": {
@@ -724,10 +724,10 @@
         "r2": 0.169,
         "coef": {
           "Intercept": -0.004,
-          "rate_change": 0.262
+          "rate_change": 0.258
         },
         "p": {
-          "Intercept": 0.7081,
+          "Intercept": 0.7305,
           "rate_change": 0.0001
         }
       }
@@ -897,8 +897,8 @@
     "next_decision": {
       "first": {
         "all": {
-          "r2": 0.202,
-          "p": 0.0044
+          "r2": 0.203,
+          "p": 0.0037
         },
         "since_2008": {
           "r2": 0.423,
@@ -911,7 +911,7 @@
       },
       "second": {
         "all": {
-          "r2": 0.232,
+          "r2": 0.234,
           "p": 0.0
         },
         "since_2008": {
@@ -937,25 +937,25 @@
     "first": {
       "today_only": {
         "predictions": 200,
-        "mean_miss_bp": 10.16,
+        "mean_miss_bp": 10.13,
         "rms_miss_bp": 17.54
       },
       "with_score": {
         "predictions": 200,
-        "mean_miss_bp": 10.87,
-        "rms_miss_bp": 17.37
+        "mean_miss_bp": 10.83,
+        "rms_miss_bp": 17.33
       }
     },
     "second": {
       "today_only": {
         "predictions": 200,
-        "mean_miss_bp": 10.16,
+        "mean_miss_bp": 10.13,
         "rms_miss_bp": 17.54
       },
       "with_score": {
         "predictions": 200,
-        "mean_miss_bp": 11.65,
-        "rms_miss_bp": 17.2
+        "mean_miss_bp": 11.6,
+        "rms_miss_bp": 17.13
       }
     }
   }

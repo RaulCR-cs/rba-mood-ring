@@ -1,7 +1,8 @@
 """Download the market data the mood scores get tested against.
 
 Writes five files to data/market/:
-  cash_rate_changes.csv  every cash rate decision since 1990 (date, change, rate)
+  cash_rate_changes.csv  every cash rate decision since 1990 (date, change, rate, and both
+                         ends of the change; a range counts as its middle)
   aud_daily.csv          AUD/USD and the trade-weighted index, daily since 1983
   bonds_daily.csv        2 and 10 year government bond yields, daily since 1995
   ois_daily.csv          cash rate target and 1 month OIS, daily since July 2001
@@ -52,6 +53,12 @@ def rba_table(raw: pd.DataFrame, wanted: dict[str, str]) -> pd.DataFrame:
     return out.dropna(subset=["date"])
 
 
+def change_range(text: str) -> tuple[float, float]:
+    """(low, high) of a rate change cell. Two 1990 cuts read like "-0.50 to -1.00"."""
+    ends = [float(x) for x in text.replace("+", "").split("to")] if text else [0.0]
+    return min(ends), max(ends)
+
+
 def cash_rate() -> None:
     page = get(f"{BASE}/statistics/cash-rate/").decode("utf-8", errors="replace")
     rows = []
@@ -59,9 +66,10 @@ def cash_rate() -> None:
         cells = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip()
                  for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)]
         if len(cells) >= 3 and re.match(r"\d{1,2} \w{3} \d{4}", cells[0]):
+            low, high = change_range(cells[1])
             rows.append({"date": pd.to_datetime(cells[0], format="%d %b %Y"),
-                         "change": float(cells[1].replace("+", "").split("to")[0] or 0),
-                         "rate": cells[2]})
+                         "change": (low + high) / 2, "rate": cells[2],
+                         "change_low": low, "change_high": high})
     df = pd.DataFrame(rows).sort_values("date")
     df.to_csv(OUT / "cash_rate_changes.csv", index=False, date_format="%Y-%m-%d")
     print("cash rate decisions:", len(df), df.date.min().date(), "to", df.date.max().date())

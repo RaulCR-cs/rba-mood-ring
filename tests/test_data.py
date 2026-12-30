@@ -69,6 +69,30 @@ class ScoresTest(unittest.TestCase):
         self.assertTrue((rises["outlook"] >= 0).all())
 
 
+class RateChangeTest(unittest.TestCase):
+    """Two 1990 cuts were announced as a range. Keep both ends and use the middle."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        cls.cash = pd.read_csv(DATA / "market" / "cash_rate_changes.csv").set_index("date")
+        cls.ev = pd.read_csv(DATA / "events.csv").set_index("date")
+
+    def test_a_range_is_read_from_both_ends(self):
+        from get_market import change_range
+        self.assertEqual(change_range("-0.50 to -1.00"), (-1.0, -0.5))
+        self.assertEqual(change_range("-1.00 to -1.50"), (-1.5, -1.0))
+        self.assertEqual(change_range("+0.25"), (0.25, 0.25))
+        self.assertEqual(change_range(""), (0.0, 0.0))
+
+    def test_the_saved_1990_cuts_use_the_middle(self):
+        for day, low, high in [("1990-01-23", -1.0, -0.5), ("1990-04-04", -1.5, -1.0)]:
+            row = self.cash.loc[day]
+            self.assertEqual((row["change_low"], row["change_high"]), (low, high))
+            self.assertEqual(row["change"], (low + high) / 2)
+            self.assertEqual(self.ev.loc[day, "rate_change"], (low + high) / 2)
+
+
 class NextDecisionTest(unittest.TestCase):
     """The next decision comes off the RBA's calendar, whether or not it had a statement."""
 

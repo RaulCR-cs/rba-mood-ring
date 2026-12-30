@@ -65,9 +65,9 @@ The counting did about as well as the model at pointing to the next decision. Th
 | Explaining the next decision with | 1990 to 2026 | Since 2008 |
 |---|---|---|
 | Today's decision alone | 0.169 | 0.415 |
-| Plus the model's score | 0.202 | 0.423 |
-| Plus the word count | 0.199 | 0.431 |
-| Plus both | 0.227 | 0.440 |
+| Plus the model's score | 0.203 | 0.423 |
+| Plus the word count | 0.200 | 0.431 |
+| Plus both | 0.228 | 0.440 |
 
 Most of it comes from today's decision, and each score adds a little. Over the whole period they're level. Since 2008 the word count holds up and the model's first scores could just be luck. With both in over the whole period, each still counts, so they pick up somewhat different things. Since 2008 the model adds little on top of the counting. I wrote the word lists once and didn't adjust them after seeing the results.
 
@@ -81,7 +81,7 @@ The market results hold up. Once you know the surprise, the tone still shows lit
 
 The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. Nine of those 11 came from 2022 and 2023, one run of rate rises, so it's a small sample. So how well the tone points to the next move depends partly on the wording of the instructions.
 
-The harder test is guessing without seeing the future. I predicted each of the last 200 next decisions using only earlier statements, once from today's decision alone and once with the score added. With the second scores, adding it took the average miss from 10.2 to 11.7 basis points, so it did worse. A measure that counts big misses more heavily went from 17.5 down to 17.2, only slightly better. The first scores showed the same pattern (10.9 and 17.4). So the tone isn't a proven forecasting tool.
+The harder test is guessing without seeing the future. I predicted each of the last 200 next decisions using only earlier statements, once from today's decision alone and once with the score added. With the second scores, adding it took the average miss from 10.1 to 11.6 basis points, so it did worse. A measure that counts big misses more heavily went from 17.5 down to 17.1, only slightly better. The first scores showed the same pattern (10.8 and 17.3). So the tone isn't a proven forecasting tool.
 
 ## By Governor
 
@@ -120,6 +120,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 - The dollar and bond yield moves are daily. The release figures are a closer look, but they're interest rates only and stop in 2019.
 - What traders expected only covers 2001 to 2022, because the RBA's table stops there. The rate looks a month ahead, so it can also include a bit of the meeting after.
 - Before 2008 the RBA mostly only spoke when it moved rates, so the early years have few statements.
+- Two cuts in early 1990 were announced as a range (0.50 to 1.00 points, then 1.00 to 1.50). I use the middle. Using either end instead moves the average misses above by 0.05 basis points at most, and nothing I conclude changes.
 - The scores are one model's reading, and rewording the instructions moves some of them. The tables and charts above use the first run. Three 2024 statements (6 August, 24 September and 5 November) got +2 even though the Board said it wasn't ruling anything in or out.
 - Two days dominate the dollar data: 7 October 2008 and 19 March 2020, both down about 7.4%. Both were cuts, so they aren't in the hold day results, and the all-statement results keep the same sign without them (`results/results.json`).
 

@@ -55,7 +55,7 @@ class Results(unittest.TestCase):
         n = self.r["next_decision"]
         self.assertGreater(n["first"]["since_2008"]["p"], 0.05)
         self.assertLess(n["second"]["since_2008"]["p"], 0.01)
-        self.assertEqual((n["second"]["all"]["r2"], n["second"]["since_2008"]["r2"]), (0.232, 0.442))
+        self.assertEqual((n["second"]["all"]["r2"], n["second"]["since_2008"]["r2"]), (0.234, 0.442))
         self.assertEqual(n["second"]["strong_rise_since_2008"], {"statements": 11, "then_rose": 10})
 
     def test_the_market_findings_hold(self):
