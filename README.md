@@ -10,6 +10,14 @@ Every time the Reserve Bank of Australia announces a rate decision, it puts out 
 
 ![Australia's cash rate since 1990 as one line, colored by whether the latest RBA statement pointed to rises or cuts](assets/mood_ring.png)
 
+## Latest numbers
+
+GitHub fetches the latest numbers from the Reserve Bank every weekday and redraws this by itself.
+
+![The cash rate and the Australian dollar over the last year](assets/daily.png)
+
+Data: Reserve Bank of Australia, CC BY 4.0.
+
 ## What I found
 
 The tone tracks the rate cycle closely, but it's only a rough guide to the next decision. Of the 46 statements scored +2 (rises ahead), 22 were followed by a rise at the next meeting and 24 by a hold. The cut side is weaker: of the 37 scored -2, 5 were followed by a cut and 32 by a hold.
