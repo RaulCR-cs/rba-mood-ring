@@ -1,9 +1,9 @@
 """Draw the three README charts from the real data, into assets/.
 
-mood_ring.png  the cash rate since 1990, with every statement's tone score under it
+mood_ring.png  the cash rate since 1990, colored by the latest statement's tone score
 holds.png      the average market move on days the RBA held rates, split by
                which way its last move went
-release.png    each of those hold days with a release figure, one dot each
+release.png    how those hold days split by the release figure, as stacked bars
 """
 import json
 from pathlib import Path
@@ -42,34 +42,48 @@ def tidy(ax):
     ax.tick_params(length=0)
 
 
+def tone_pieces(rate_dates, rates, said_dates, tones, end):
+    """Cut time at every rate change and statement: (start, stop, rate, tone)."""
+    rate = dict(zip(rate_dates, rates))
+    tone = dict(zip(said_dates, tones))
+    cuts = sorted({*rate, *tone, end})
+    pieces, now_rate, now_tone = [], None, None
+    for start, stop in zip(cuts, cuts[1:]):
+        now_rate = rate.get(start, now_rate)
+        now_tone = tone.get(start, now_tone)
+        if now_rate is not None and now_tone is not None:
+            pieces.append((start, stop, now_rate, now_tone))
+    return pieces
+
+
 def mood_ring():
-    fig, (top, low) = plt.subplots(2, 1, figsize=(12, 6.6), sharex=True,
-                                   gridspec_kw={"height_ratios": [1, 1.15], "hspace": 0.12})
+    fig, ax = plt.subplots(figsize=(12, 6.2))
     end = pd.Timestamp("2026-12-31")
-    xs = list(cash.date) + [end]
-    ys = list(cash.level) + [cash.level.iloc[-1]]
-    top.step(xs, ys, where="post", color=INK, linewidth=2)
-    top.set_ylabel("cash rate target, %")
-    top.set_ylim(0, 18.5)
-    tidy(top)
+    pieces = tone_pieces(cash.date, cash.level, df.date, df.outlook, end)
+    last = None
+    for start, stop, rate, tone in pieces:
+        if last is not None and rate != last:
+            ax.vlines(start, min(last, rate), max(last, rate), color=TONE[tone], linewidth=2.5)
+        ax.hlines(rate, start, stop, color=TONE[tone], linewidth=5, capstyle="butt")
+        last = rate
+    for when, height, name in [("1993-09-01", 14.0, "early 1990s recession"), ("2008-10-01", 8.3, "2008 crisis"),
+                               ("2020-06-01", 1.4, "COVID"), ("2022-09-01", 5.6, "inflation returns")]:
+        ax.text(pd.Timestamp(when), height, name, ha="center", color=MUTE, fontsize=10)
+    ax.set_ylabel("cash rate target, %")
+    ax.set_ylim(-0.4, 18.5)
+    ax.set_xlim(pd.Timestamp("1989-07-01"), end)
+    tidy(ax)
+    keys = [(2, "rises ahead"), (1, "leaning up"), (0, "no lean"), (-1, "leaning down"), (-2, "cuts ahead")]
+    ax.legend(handles=[plt.Line2D([], [], color=TONE[k], linewidth=5, label=v) for k, v in keys],
+              loc="upper right", frameon=False, title="latest statement said", title_fontsize=10.5)
 
-    rng = np.random.default_rng(7)  # small fixed jitter so stacked dots stay visible
-    y = df.outlook + rng.uniform(-0.18, 0.18, len(df))
-    low.scatter(df.date, y, s=46, c=df.outlook.map(TONE), edgecolors=PANEL, linewidths=1.6, zorder=3)
-    low.set_yticks([-2, -1, 0, 1, 2])
-    low.set_yticklabels(["cuts ahead  -2", "-1", "0", "+1", "rises ahead  +2"])
-    low.set_ylim(-2.6, 2.6)
-    low.set_ylabel("tone of the statement")
-    tidy(low)
-    low.set_xlim(pd.Timestamp("1989-07-01"), end)
-
-    fig.suptitle("The RBA cash rate since 1990, and the tone of every rate statement", x=0.07, y=0.98,
+    fig.suptitle("Australia's cash rate since 1990, colored by the mood of the RBA", x=0.07, y=0.975,
                  ha="left", fontsize=16, color=INK, fontweight="semibold")
-    fig.text(0.07, 0.925, "Each dot is one of 247 statements. Tone is what the wording says about the next move, "
-             "scored by Qwen 3.8 running on a laptop.", ha="left", color=MUTE, fontsize=11)
-    fig.text(0.07, 0.015, "Before 2008 the RBA mostly spoke only when it moved rates, so the early dots are sparse. "
+    fig.text(0.07, 0.905, "The color shows what the latest rate statement said about the next move. "
+             "247 statements, scored by Qwen 3.8 running on a laptop.", ha="left", color=MUTE, fontsize=11)
+    fig.text(0.07, 0.018, "Before 2008 the RBA mostly spoke only when it moved rates, so those colors last longer. "
              "Source: Reserve Bank of Australia.", ha="left", color=MUTE, fontsize=9.5)
-    fig.subplots_adjust(left=0.13, right=0.98, top=0.88, bottom=0.08)
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.11)
     fig.savefig(OUT / "mood_ring.png", dpi=170)
     plt.close(fig)
 

@@ -8,7 +8,7 @@ Side note: I made the banner above in Blender, from this project's own numbers. 
 
 Every time the Reserve Bank of Australia announces a rate decision, it puts out a statement. I scored the tone of all 247 of them, from January 1990 to December 2026, with a language model running on my laptop. Then I checked whether that tone moves the Australian dollar and bond yields.
 
-![The RBA cash rate since 1990, and the tone of every rate statement](assets/mood_ring.png)
+![Australia's cash rate since 1990 as one line, colored by whether the latest RBA statement pointed to rises or cuts](assets/mood_ring.png)
 
 ## What I found
 
