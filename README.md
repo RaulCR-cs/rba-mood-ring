@@ -8,6 +8,8 @@ Side note: I made the banner above in Blender, from this project's own numbers. 
 
 Every time the Reserve Bank of Australia announces a rate decision, it puts out a statement. I scored the tone of all 247 of them, from January 1990 to December 2026, with a language model running on my laptop. Then I checked whether that tone moves the Australian dollar and bond yields.
 
+You can click through every statement on the [live page](https://raulcr-cs.github.io/rba-ring/).
+
 ![Australia's cash rate since 1990 as one line, colored by whether the latest RBA statement pointed to rises or cuts](assets/rba_ring.png)
 
 ## Latest numbers
@@ -163,6 +165,8 @@ scripts/analyse.py          the regressions, written to results/results.json
 scripts/next_decision.py    finds the decision that came after each statement
 scripts/check_quotes.py     check Qwen's quotes against the statements, into results/quote_check.json
 scripts/charts.py           draw the three charts into assets/
+scripts/page.py             build docs/data.json for the live page
+docs/                       the live page
 prompts/score.txt           the instructions Qwen gets with each statement
 prompts/score_again.txt     the reworded instructions for the second run
 data/                       the market data, the matched events and the scores

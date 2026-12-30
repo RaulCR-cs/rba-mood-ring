@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Reserve Bank has sounded since 1990</title>
+<meta name="description" content="Every RBA rate statement since 1990, colored by the tone of its wording.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23a3324f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efdfe3;--panel:#f6ecee;--ink:#240a13;--mute:#5e2d3a;--grid:#e3ccd2;--line:#d4b6be;--wine:#a3324f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 48px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 12px}
+h1{font-size:clamp(28px,4.4vw,44px);max-width:22ch}
+h2{font-size:30px;margin-top:56px}
+p{max-width:68ch;margin:0 0 12px}
+a{color:var(--wine)}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
+#ring{width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+#detail{background:var(--panel);border-radius:14px;padding:22px;min-height:290px}
+#detail .date{font:400 30px/1.1 "Instrument Serif",Georgia,serif}
+#detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0}
+#detail dt{color:var(--mute)}
+#detail dd{margin:0}
+.nav{display:flex;gap:8px;margin-top:14px}
+button{font:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 14px;color:var(--ink);cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:14px 0 0;color:var(--mute);font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;background:var(--panel);border-radius:14px;padding:18px}
+figcaption{color:var(--mute);font-size:14px;margin-bottom:8px}
+figure svg{width:100%;height:auto;display:block;overflow:visible}
+.big{font:400 34px/1 "Instrument Serif",Georgia,serif;color:var(--ink);display:block;margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--grid)}
+.scroll{max-height:360px;overflow:auto;margin-top:10px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#ring path{transition:opacity .15s}}
+</style>
+</head>
+<body>
+<main>
+<h1>Every Reserve Bank rate statement since 1990, colored by how it sounded</h1>
+<p>Each sliver is one statement. They go clockwise from 1990 at the top, and a longer sliver means a higher cash rate. Hover or tap one, or use the arrow keys.</p>
+
+<div class="hero">
+  <div>
+    <svg id="ring" viewBox="-300 -300 600 600" tabindex="0" role="img" aria-label="Ring of rate statements colored by tone. Use left and right arrow keys to move between them."></svg>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <section id="detail" aria-live="polite"><p>Loading the statements.</p></section>
+</div>
+
+<h2>The latest numbers</h2>
+<p>These refresh on weekday evenings from the Reserve Bank's own figures.</p>
+<div class="two">
+  <figure><figcaption>Cash rate, past year<span class="big" id="cashNow">...</span></figcaption><svg id="cash" viewBox="0 0 460 170" role="img" aria-label="Cash rate over the past year"></svg></figure>
+  <figure><figcaption>Australian dollar against trading partners, past year<span class="big" id="twiNow">...</span></figcaption><svg id="twi" viewBox="0 0 460 170" role="img" aria-label="Australian dollar index over the past year"></svg></figure>
+</div>
+
+<h2>What I found</h2>
+<p>The tone follows the rate cycle, but it's a rough guide to the next move. Of 46 statements that pointed firmly to rises, 22 were followed by a rise at the next meeting. Of 37 that pointed firmly to cuts, 5 were followed by a cut.</p>
+<p>On days the Bank left the rate alone, the dollar and bond yields tended to move against the last move. After rises (39 holds) the dollar averaged -0.35% on the day and 2 year bond yields -4.3 basis points (a basis point is a hundredth of a percent). After cuts (109 holds) it was +0.31% and +1.7. Once you know which way rates last moved, the tone stops mattering here.</p>
+<div class="two">
+  <figure><figcaption>Australian dollar when the rate stayed put, average move</figcaption><svg id="holdAud" viewBox="0 0 460 120" role="img" aria-label="Dollar fell after rises and rose after cuts"></svg></figure>
+  <figure><figcaption>2 year bond yield when the rate stayed put, in basis points</figcaption><svg id="holdY2" viewBox="0 0 460 120" role="img" aria-label="Yields fell after rises and rose after cuts"></svg></figure>
+</div>
+
+<h2>All the statements</h2>
+<details><summary>See them as a table</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Decision</th><th>Cash rate</th><th>Tone</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+
+<footer>
+<p>A language model running on my laptop read each statement and scored what the wording said about the next move. It was told to ignore the decision itself. This isn't a forecast or financial advice.</p>
+<p>Data: Reserve Bank of Australia. <a href="https://github.com/RaulCR-cs/rba-ring">Code and method on GitHub</a>.</p>
+</footer>
+</main>
+
+<script>
+const TONE={"-2":["#946300","Cuts ahead"],"-1":["#cc9a20","Leaning to cuts"],"0":["#b3a5a9","Neither way"],"1":["#d46485","Leaning to rises"],"2":["#9c2a48","Rises ahead"]};
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+function el(parent,tag,attrs,text){const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(text!=null)n.textContent=text;parent.appendChild(n);return n}
+const day=d=>new Date(d+"T00:00:00Z").toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const decision=c=>c>0?"Raised by "+c.toFixed(2):c<0?"Cut by "+(-c).toFixed(2):"Left alone";
+const signed=(v,d)=>(v>0?"+":"")+v.toFixed(d);
+
+for(const k of ["2","1","0","-1","-2"]){const li=document.createElement("li");li.innerHTML=`<i style="background:${TONE[k][0]}"></i>${TONE[k][1]}`;$("legend").appendChild(li)}
+
+function ring(items){
+  const svg=$("ring"),n=items.length,GAP=.12,SPAN=2*Math.PI-GAP,step=SPAN/n,R=128;
+  const pt=(a,r)=>[(Math.sin(a)*r).toFixed(2),(-Math.cos(a)*r).toFixed(2)];
+  const paths=items.map((s,i)=>{
+    const a=GAP/2+i*step,b=a+step*.82,out=R+26+s.mid/17.5*128;
+    return el(svg,"path",{d:`M${pt(a,R)}L${pt(a,out)}L${pt(b,out)}L${pt(b,R)}Z`,fill:TONE[s.tone][0]});
+  });
+  let year=0;
+  items.forEach((s,i)=>{const y=+s.date.slice(0,4);if(y%5===0&&y!==year){year=y;const[x,z]=pt(GAP/2+i*step,R-16);el(svg,"text",{x,y:z,"text-anchor":"middle","dominant-baseline":"middle","font-size":13,fill:"#5e2d3a"},y)}});
+  const big=el(svg,"text",{y:-6,"text-anchor":"middle","font-size":44,"font-family":"Instrument Serif, serif",fill:"#240a13"});
+  const small=el(svg,"text",{y:24,"text-anchor":"middle","font-size":15,fill:"#5e2d3a"});
+  let current=n-1;
+  function show(i){
+    current=(i+n)%n;const s=items[current];
+    paths.forEach((p,j)=>p.setAttribute("opacity",j===current?1:.62));
+    big.textContent=s.date.slice(0,4);small.textContent=TONE[s.tone][1];
+    const next=s.next==null?"Not yet":decision(s.next);
+    const d=$("detail");
+    d.innerHTML=`<div class="date"></div><dl><dt>Decision</dt><dd></dd><dt>Cash rate</dt><dd></dd><dt>Tone</dt><dd></dd><dt>Next meeting</dt><dd></dd></dl><p></p><p><a target="_blank" rel="noopener">Read the statement</a></p><div class="nav"><button type="button">Earlier</button><button type="button">Later</button></div>`;
+    d.querySelector(".date").textContent=day(s.date);
+    const dd=d.querySelectorAll("dd");[decision(s.change),s.rate+"%",TONE[s.tone][1],next].forEach((t,k)=>dd[k].textContent=t);
+    d.querySelector("p").textContent="The model's reason: "+s.reason;
+    d.querySelector("a").href=s.url;
+    const[back,fwd]=d.querySelectorAll("button");
+    back.onclick=()=>{show(current-1);$("detail").querySelectorAll("button")[0].focus()};
+    fwd.onclick=()=>{show(current+1);$("detail").querySelectorAll("button")[1].focus()};
+  }
+  function pick(e){
+    const box=svg.getBoundingClientRect();
+    const x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
+    if(Math.hypot(x,y)*600/box.width<R-30)return;
+    const a=(Math.atan2(x,-y)+2*Math.PI)%(2*Math.PI);
+    const i=Math.min(n-1,Math.max(0,Math.floor((a-GAP/2)/step)));
+    if(i!==current)show(i);
+  }
+  svg.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")pick(e)});
+  svg.addEventListener("pointerdown",pick);
+  svg.addEventListener("keydown",e=>{const m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(m){e.preventDefault();show(current+m)}});
+  show(n-1);
+}
+
+function line(svg,rows,key,unit){
+  const vals=rows.map(r=>r[key]),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.15||.5;
+  const t=rows.map(r=>Date.parse(r.date)),x=i=>44+(t[i]-t[0])/(t[t.length-1]-t[0])*410;
+  const y=v=>140-(v-(lo-pad))/(hi-lo+2*pad)*128;
+  for(const v of [lo,hi]){el(svg,"line",{x1:44,x2:454,y1:y(v),y2:y(v),stroke:"#e3ccd2"});el(svg,"text",{x:36,y:y(v)+4,"text-anchor":"end","font-size":12,fill:"#5e2d3a"},v.toFixed(2))}
+  for(const[i,anchor] of [[0,"start"],[rows.length-1,"end"]])el(svg,"text",{x:x(i),y:164,"text-anchor":anchor,"font-size":12,fill:"#5e2d3a"},day(rows[i].date));
+  el(svg,"path",{d:rows.map((r,i)=>(i?"L":"M")+x(i)+" "+y(r[key])).join(""),fill:"none",stroke:"#a3324f","stroke-width":2,"stroke-linejoin":"round"});
+  const rule=el(svg,"line",{y1:8,y2:146,stroke:"#d4b6be",visibility:"hidden"});
+  const dot=el(svg,"circle",{r:4.5,fill:"#a3324f",stroke:"#f6ecee","stroke-width":2,visibility:"hidden"});
+  const tip=el(svg,"text",{y:4,"font-size":13,"font-weight":600,fill:"#240a13",visibility:"hidden"});
+  const move=e=>{
+    const box=svg.getBoundingClientRect(),px=(e.clientX-box.left)*460/box.width;
+    let i=0;rows.forEach((r,j)=>{if(Math.abs(x(j)-px)<Math.abs(x(i)-px))i=j});
+    for(const[n,a] of [[rule,{x1:x(i),x2:x(i)}],[dot,{cx:x(i),cy:y(rows[i][key])}],[tip,{x:x(i),"text-anchor":x(i)<150?"start":x(i)>350?"end":"middle"}]]){for(const k in a)n.setAttribute(k,a[k]);n.setAttribute("visibility","visible")}
+    tip.textContent=day(rows[i].date)+": "+rows[i][key].toFixed(2)+unit;
+  };
+  svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);
+  svg.addEventListener("pointerleave",()=>[rule,dot,tip].forEach(n=>n.setAttribute("visibility","hidden")));
+}
+
+function bars(svg,holds,key,digits,unit){
+  const max=Math.max(Math.abs(holds.rise[key]),Math.abs(holds.cut[key]));
+  el(svg,"line",{x1:270,x2:270,y1:8,y2:112,stroke:"#d4b6be"});
+  [["After rises","rise"],["After cuts","cut"]].forEach(([label,side],i)=>{
+    const v=holds[side][key],w=Math.abs(v)/max*120,y=26+i*46,end=v<0?270-w:270+w;
+    const g=el(svg,"g",{});
+    el(g,"title",{},label+": "+signed(v,digits)+unit+" on average over "+holds[side].count+" days");
+    el(g,"rect",{x:0,y:y-8,width:460,height:38,fill:"transparent"});
+    el(g,"text",{x:0,y:y+15,"font-size":14,fill:"#5e2d3a"},label);
+    el(g,"rect",{x:Math.min(270,end),y,width:w,height:22,rx:4,fill:"#a3324f"});
+    el(g,"text",{x:v<0?end-8:end+8,y:y+16,"text-anchor":v<0?"end":"start","font-size":14,"font-weight":600,fill:"#240a13"},signed(v,digits)+unit);
+  });
+}
+
+fetch("data.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(({statements,holds})=>{
+  ring(statements);
+  bars($("holdAud"),holds,"aud",2,"%");bars($("holdY2"),holds,"y2",1,"");
+  for(const s of [...statements].reverse()){const tr=$("rows").insertRow();[day(s.date),decision(s.change),s.rate+"%",TONE[s.tone][1]].forEach(t=>tr.insertCell().textContent=t)}
+}).catch(()=>{$("detail").textContent="The statements didn't load. Refresh the page to try again."});
+
+fetch("https://raw.githubusercontent.com/RaulCR-cs/rba-ring/main/data/daily.csv").then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(text=>{
+  let rows=text.trim().split(/\r?\n/).slice(1).map(l=>{const[date,c,w]=l.split(",");return{date,cash:parseFloat(c),twi:parseFloat(w)}});
+  const from=new Date(rows[rows.length-1].date);from.setUTCFullYear(from.getUTCFullYear()-1);
+  rows=rows.filter(r=>Date.parse(r.date)>=from);
+  for(const[key,id,unit] of [["cash","cash","%"],["twi","twi",""]]){
+    const have=rows.filter(r=>!Number.isNaN(r[key])),last=have[have.length-1];
+    $(id+"Now").textContent=last[key].toFixed(2)+unit;
+    line($(id),have,key,unit);
+  }
+}).catch(()=>{$("cashNow").textContent="Didn't load";$("twiNow").textContent="Didn't load"});
+</script>
+</body>
+</html>
