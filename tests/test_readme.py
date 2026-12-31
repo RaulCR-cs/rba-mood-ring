@@ -112,6 +112,14 @@ class Readme(unittest.TestCase):
             self.assertGreater(scored["mean_miss_bp"], alone["mean_miss_bp"])
             self.assertLess(scored["rms_miss_bp"], alone["rms_miss_bp"])
 
+    def test_no_score_goes_the_wrong_way_beyond_the_one_admitted(self):
+        ev = pd.read_csv(ROOT / "data" / "events.csv")
+        for file, cuts_up in (("scores", 0), ("scores_again", 1)):
+            rows = map(json.loads, (ROOT / "data" / f"{file}.jsonl").read_text(encoding="utf-8").splitlines())
+            score = ev["id"].map({row["id"]: row["outlook"] for row in rows})
+            self.assertEqual(((ev["rate_change"] < 0) & (score > 0)).sum(), cuts_up, file)
+            self.assertEqual(((ev["rate_change"] > 0) & (score < 0)).sum(), 0, file)
+
     def test_quoted_numbers_match_the_saved_results(self):
         text = (ROOT / "README.md").read_text(encoding="utf-8")
         for quote in quotes():
