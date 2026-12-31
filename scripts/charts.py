@@ -163,8 +163,8 @@ def holds():
         tidy(ax)
     fig.suptitle("Average market move on days the RBA held rates, by the direction of its last move",
                  x=0.06, y=0.97, ha="left", fontsize=15, color=INK, fontweight="semibold")
-    fig.text(0.06, 0.02, "148 holds from 1990 to 2026. Moves run from the trading day before the statement to the "
-             "statement day. Bond data starts in 1995. Source: RBA.", ha="left", color=MUTE, fontsize=9.5)
+    fig.text(0.06, 0.02, f"{len(h)} holds from 1990 to 2026, {h.y2_bp.notna().sum()} with bond data. Moves run from the trading day "
+             "before the statement to the statement day. Source: RBA.", ha="left", color=MUTE, fontsize=9.5)
     fig.subplots_adjust(left=0.07, right=0.98, top=0.83, bottom=0.12)
     fig.savefig(OUT / "holds.png", dpi=170)
     plt.close(fig)

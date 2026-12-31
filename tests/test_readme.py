@@ -59,12 +59,14 @@ def quotes():
         f"just {early['next_was_rise']} of {early['statements']} \"rises ahead\" statements led straight to a rise. "
         f"Since 2008 it's {late['next_was_rise']} of {late['statements']}.",
         "the tone still adds a little over the whole period, but since 2008 it could just be luck.",
-        f"Across the {(ev['rate_change'] == 0).sum()} statements where the RBA left rates alone",
-        f"a hold took the dollar down {-aud['1.0']['mean']:.2f}% and 2 year yields down {-y2['1.0']['mean']:.1f} basis points "
+        f"The RBA left rates alone in {(ev['rate_change'] == 0).sum()} statements. Across those, a tone pointing to higher rates went with a weaker dollar and, "
+        f"in the {holds['y2_bp']['tone_only']['n']} with bond data, lower 2 year yields.",
+        f"When the last move was a rise, a hold took the dollar down {-aud['1.0']['mean']:.2f}% and 2 year yields down {-y2['1.0']['mean']:.1f} basis points "
         f"on average ({aud['1.0']['count']:.0f} holds).",
         f"the dollar up {aud['-1.0']['mean']:.2f}% and yields up {y2['-1.0']['mean']:.1f} basis points "
         f"({aud['-1.0']['count']:.0f} holds, {y2['-1.0']['count']:.0f} with bond data).",
-        "Once you account for which way rates last moved, the tone stops mattering.",
+        "Once you account for which way rates last moved, the tone no longer adds anything clear.",
+        f"The table covers {sum(g['statements'] for g in gov.values())} of the {len(ev)} statements. The latest one is left out",
         f"In the first run {first['word_for_word']} of the {first['pieces']} pieces appear word for word, "
         f"and in the second {second['word_for_word']} of {second['pieces']}.",
         f"Read the other {len(first['paraphrases']) + len(second['paraphrases'])} as the model's paraphrase, not the Bank's words.",
@@ -79,6 +81,12 @@ def quotes():
 
 
 class Readme(unittest.TestCase):
+    def test_page_counts_the_bond_data_holds_separately(self):
+        holds = load("results")["holds"]
+        dollar, bond = (holds[k]["mean_by_last_move"]["-1.0"]["count"] for k in ("aud_move_pct", "y2_bp"))
+        page = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f"({dollar:.0f} holds for the dollar, {bond:.0f} for yields)", " ".join(page.split()))
+
     def test_what_is_called_luck_really_is_shaky(self):
         r = load("results")
         nxt, holds, w = r["next_decision"], r["holds"], r["word_count"]

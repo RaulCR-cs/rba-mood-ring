@@ -26,11 +26,11 @@ The tone tracks the rate cycle closely, but it's only a rough guide to the next 
 
 It depends on the period. Before 2008 the RBA mostly put out a statement only when it moved rates, and a hold usually came next, so just 3 of 16 "rises ahead" statements led straight to a rise. Since 2008 it's 19 of 30. Once you know what the RBA did that day, the tone still adds a little over the whole period, but since 2008 it could just be luck. A second scoring, below, doesn't agree on that last part.
 
-On hold days, markets move against the cycle. Across the 148 statements where the RBA left rates alone, a tone pointing to higher rates went with a weaker dollar and lower 2 year yields. That link comes from the rate cycle, and the split below is by which way rates were last moving:
+On hold days, markets tended to move against the last rate move. The RBA left rates alone in 148 statements. Across those, a tone pointing to higher rates went with a weaker dollar and, in the 146 with bond data, lower 2 year yields. That link looks to come from the rate cycle, and the split below is by which way rates were last moving:
 
 ![Average market move on days the RBA held rates](assets/holds.png)
 
-After a run of rises, a hold took the dollar down 0.35% and 2 year yields down 4.3 basis points on average (39 holds). After a run of cuts it went the other way: the dollar up 0.31% and yields up 1.7 basis points (109 holds, 107 with bond data). Once you account for which way rates last moved, the tone stops mattering.
+When the last move was a rise, a hold took the dollar down 0.35% and 2 year yields down 4.3 basis points on average (39 holds). When it was a cut, it went the other way: the dollar up 0.31% and yields up 1.7 basis points (109 holds, 107 with bond data). Once you account for which way rates last moved, the tone no longer adds anything clear.
 
 ## What the market expected
 
@@ -43,7 +43,7 @@ The RBA also publishes a market rate that shows roughly what traders think the c
 
 Once you know the surprise, the tone showed little extra in these tests. The one month market rate is only a rough read on what traders expected, so that isn't proof the tone carries nothing.
 
-It also killed my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't explain it.
+It also goes against my guess about hold days. I thought traders half expected another rise, so a hold let them down. Before the 22 holds that came after a rise, traders had priced in 0.02 of a point of a rise on average. Before the 104 that came after a cut, 0.04 of a point of a cut. Both are tiny next to the usual 0.25 step. Yet after those same 22 holds the dollar fell 0.42% and 2 year yields 5.6 basis points, on average. So the surprise on the day doesn't look like the explanation, though that's only 22 days.
 
 ## Around the release
 
@@ -54,7 +54,7 @@ An [RBA research paper](https://www.rba.gov.au/publications/rdp/2023/2023-04.htm
 | Rate expected over the next 3 months | -3.1 | +1.7 |
 | Rate expected over the next 2 years | -4.8 | +1.3 |
 
-On 18 of those 22 days the 2 year figure fell. So traders had the day's decision about right, then lowered where they saw rates going as soon as the statement was out. That explains a fair part of why yields fell, and less of why the dollar did. These figures show that expectations moved, not which words moved them.
+On 18 of those 22 days the 2 year figure fell. So traders had the day's decision about right, then lowered where they saw rates going as soon as the statement was out. That fits with yields falling, and says less about the dollar. These figures show that expectations moved, not which words moved them.
 
 ![How many hold days traders' expected rate fell, stayed put or rose, after a rise and after a cut](assets/release.png)
 
@@ -79,7 +79,7 @@ A score from a model can depend on how you ask. So I reworded the instructions a
 
 The second run was more careful with the ends of the scale: 20 statements at +2 where the first had 46, and 13 at -2 where it had 37.
 
-The market results hold up. Once you know the surprise, the tone still shows little extra, and on hold days it still stops mattering once you know which way rates last moved.
+The market results hold up. Once you know the surprise, the tone still shows little extra, and on hold days it still adds nothing clear once you know which way rates last moved.
 
 The next decision is where it changes. Since 2008 the first scores could just be luck, but the second ones hold up, and 10 of 11 "rises ahead" statements were followed by a rise. Nine of those 11 came from 2022 and 2023, one run of rate rises, so it's a small sample. So how well the tone points to the next move depends partly on the wording of the instructions.
 
@@ -88,6 +88,8 @@ The harder test is guessing without seeing the future. I predicted each of the l
 ## By Governor
 
 How often a statement that leaned one way was followed by a move that way at the next meeting, using the model's scores:
+
+The table covers 246 of the 247 statements. The latest one is left out because the next meeting hasn't happened yet.
 
 | Governor | Statements | Leaned to a rise, then rose | Leaned to a cut, then cut |
 |---|---|---|---|
