@@ -6,7 +6,7 @@
 
 Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
 
-Every time the Reserve Bank of Australia announces a rate decision, it puts out a statement. I scored the tone of 247 statements, published between January 1990 and December 2026, with a language model running on my laptop. Then I checked whether that tone moves the Australian dollar and bond yields.
+These days the Reserve Bank of Australia puts out a statement with every rate decision. Before 2008 it mostly only did that when rates moved. I scored the tone of 247 statements, published between January 1990 and December 2026, with a language model running on my laptop. Then I checked whether it lines up with moves in the Australian dollar and bond yields.
 
 You can click through every statement on the [live page](https://raulcr-cs.github.io/rba-ring/).
 
@@ -117,7 +117,7 @@ The model is squeezed to 2 bits so it fits on an 8 GB laptop GPU (RTX 4060). It 
 ## Checking the model
 
 - Each score comes with a short reason quoting the statement. `scripts/check_quotes.py` looks for every quote in the text, splitting phrases with "..." at the dots. In the first run 480 of the 512 pieces appear word for word, and in the second 235 of 239. Read the other 36 as the model's paraphrase, not the Bank's words. Of the first run's 32, 13 only drop small words like "the". The rest change more, such as 'weak momentum' for "momentum in economic activity is weak".
-- None of the 54 statements announcing a cut got a "rises ahead" score, and none of the 45 announcing a rise got a "cuts ahead" score.
+- In the first run, none of the 54 statements announcing a cut scored above zero, and none of the 45 announcing a rise scored below zero. In the second, one cut got a +1.
 
 ## Limits
 

@@ -16,6 +16,9 @@ def quotes():
     r, check = load("results"), load("quote_check")
     nxt, holds = r["next_decision"], r["holds"]
     ev = pd.read_csv(ROOT / "data" / "events.csv")
+    again = (ROOT / "data" / "scores_again.jsonl").read_text(encoding="utf-8").splitlines()
+    again = {row["id"]: row["outlook"] for row in map(json.loads, again)}
+    cut_up = ((ev["rate_change"] < 0) & (ev["id"].map(again) > 0)).sum()
     up, down = nxt["by_outlook"]["2"], nxt["by_outlook"]["-2"]
     early, late = nxt["by_outlook_before_2008"]["2"], nxt["by_outlook_since_2008"]["2"]
     aud, y2 = (holds[k]["mean_by_last_move"] for k in ("aud_move_pct", "y2_bp"))
@@ -75,8 +78,9 @@ def quotes():
         f"{roll['second']['with_score']['mean_miss_bp']:.1f} basis points",
         f"{roll['second']['today_only']['rms_miss_bp']:.1f} down to {roll['second']['with_score']['rms_miss_bp']:.1f}",
         f"{roll['first']['with_score']['mean_miss_bp']:.1f} and {roll['first']['with_score']['rms_miss_bp']:.1f}",
-        f"None of the {(ev['rate_change'] < 0).sum()} statements announcing a cut",
-        f"none of the {(ev['rate_change'] > 0).sum()} announcing a rise",
+        f"In the first run, none of the {(ev['rate_change'] < 0).sum()} statements announcing a cut scored above zero",
+        f"none of the {(ev['rate_change'] > 0).sum()} announcing a rise scored below zero",
+        f"In the second, {"one cut" if cut_up == 1 else f"{cut_up} cuts"} got a +1.",
     ]
 
 
