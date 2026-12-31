@@ -6,7 +6,7 @@
 
 Side note: I made the banner above in Blender, from this project's own numbers. No AI images.
 
-Every time the Reserve Bank of Australia announces a rate decision, it puts out a statement. I scored the tone of all 247 of them, from January 1990 to December 2026, with a language model running on my laptop. Then I checked whether that tone moves the Australian dollar and bond yields.
+Every time the Reserve Bank of Australia announces a rate decision, it puts out a statement. I scored the tone of 247 statements, published between January 1990 and December 2026, with a language model running on my laptop. Then I checked whether that tone moves the Australian dollar and bond yields.
 
 You can click through every statement on the [live page](https://raulcr-cs.github.io/rba-ring/).
 
